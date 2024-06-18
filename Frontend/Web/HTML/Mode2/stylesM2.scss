@@ -1,0 +1,336 @@
+$primary-color: #c0c73f;
+$text-color: #fff;
+// $background-gradient: linear-gradient(to right, #6a11cb, #2575fc);
+$background-gradient: linear-gradient(to right, #6a11cb, #3b2189);
+$color: rgba(252, 252, 252, 0.096);
+
+body {
+    font-family: 'Arial', sans-serif;
+    font-family: Vazirmatn, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    background: $background-gradient;
+    color: $text-color;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    background: rgba(220, 27, 241, 0.142);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Stil für den Blur-Effekt */
+.container.blurred, .nav-buttonn.blurred {
+    filter: blur(5px);
+    pointer-events: none;
+}
+
+#game-over-overlay {
+    position: fixed; /* Fixiert das Overlay im Sichtfenster */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8); /* Halbtransparentes Schwarz für den Hintergrund */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    visibility: hidden; /* Versteckt das Overlay standardmäßig */
+    z-index: 1000; /* Stellt sicher, dass das Overlay über anderen Inhalten liegt */
+}
+
+#game-over-window {
+    padding: 40px; /* Mehr Padding für eine größere Innenfläche */
+    border-radius: 15px; /* Runde Ecken */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Schatten für einen schwebenden Effekt */
+    text-align: center;
+    background-color: aliceblue;
+    /* Größe der Karte */
+    width: 80%; /* 80% der Breite des Bildschirms */
+    max-width: 500px; /* Maximalbreite, um zu große Karten zu vermeiden */
+    height: auto; /* Automatische Höhe */
+    max-height: 80%; /* Maximalhöhe, um Überlappungen zu vermeiden */
+    overflow-y: auto; /* Ermöglicht Scrollen, falls der Inhalt zu groß ist */
+}
+
+.hidden {
+    display: none; /* Versteckt das Fenster */
+}
+
+/* Sicherstellen, dass das Overlay angezeigt wird, wenn es nicht mehr hidden ist */
+#game-over-overlay.visible {
+    visibility: visible; /* Zeigt das Overlay */
+    display: flex; 
+}
+
+@media (max-width: 768px) {
+    #game-over-window {
+        width: 90%; /* Größerer Anteil bei kleineren Bildschirmen */
+        max-width: 90%;
+        padding: 30px; /* Weniger Padding auf kleinen Bildschirmen */
+    }
+}
+
+
+
+h1 {
+    font-size: 2.5em;
+    margin-bottom: 30px;
+}
+
+u {
+    // text-decoration: rgb(2, 199, 28) wavy underline;
+    color: rgb(2, 199, 28);
+}
+
+#sentence {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+#wordsBedeutung, #persisch {
+    font-size: 1.8em;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #f7d29c;
+}
+
+#verb {
+    font-size: 1.8em;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: rgb(5, 212, 5);
+}
+
+.blank {
+    font-weight: bold;
+    color: #ff6347;
+}
+
+#options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.option-button {
+    padding: 20px;
+    font-size: 1.5em;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: $text-color;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+        background-color: rgba(255, 255, 255, 0.4);
+        transform: translateY(-5px);
+    }
+
+    &:active {
+        transform: translateY(0);
+        background-color: rgba(255, 255, 255, 0.5);
+    }
+}
+
+#feedback {
+    margin-top: 20px;
+    font-size: 2.1em;
+    font-weight: bold;
+    
+}
+
+.card-navigation {
+    display: flex;
+    align-items: center;
+}
+
+.card-content {
+    flex-grow: 1;
+    padding: 0 20px;
+}
+
+// .result-button {
+//     background-color: #4CAF50; /* Grüne Hintergrundfarbe */
+//     border: none;
+//     color: white; /* Weiße Schriftfarbe */
+//     padding: 10px 20px; /* Innenabstand */
+//     text-align: center;
+//     text-decoration: none;
+//     display: inline-flex; /* Flex-Box für bessere Icon-Text-Ausrichtung */
+//     align-items: center; /* Zentriert Icon und Text vertikal */
+//     font-size: 16px; /* Schriftgröße */
+//     margin: 4px 2px; /* Außenabstand */
+//     cursor: pointer; /* Zeiger-Cursor bei Hover */
+//     border-radius: 5px; /* Abgerundete Ecken */
+//     transition: background-color 0.3s ease; /* Übergangseffekt bei Hintergrundfarbenwechsel */
+// }
+
+// .result-button i {
+//     margin-right: 8px; /* Abstand zwischen Icon und Text */
+// }
+
+// .result-button:hover {
+//     background-color: #45a049; /* Dunkleres Grün bei Hover */
+// }
+
+
+
+// #prevBtn {
+//     display: inline-block;
+//     padding: 10px;
+//     font-size: 2em;
+//     border: none;
+//     cursor: pointer;
+//     width: 90px;
+//     border-radius: 150px 150px 0 0;
+//     background-color: #b3e59100;
+//     backdrop-filter: blur(10px);
+//     transition: all 0.3s;
+//     position: relative;
+//     left: -32px;
+//     &:after {
+//         content: '';
+//         position: absolute;
+//         bottom: 0;
+//         left: 0;
+//         width: 100%;
+//         height: 100%;        
+//         border-radius: 150px 150px 0 0;
+//         z-index: -2;
+//     }
+//     &:before {
+//         content: '';
+//         position: absolute;
+//         bottom: 0;
+//         left: 0;
+//         width: 100%;
+//         height: 0%;
+//         background-color: #e9db16;
+//         transition: all .3s;
+//         border-radius: 150px 150px 0 0;
+//         z-index: -1;
+//     }
+//     &:hover {
+//         color: #fff;
+//         &:before {
+//             height: 100%;
+//         }
+//     }
+// }
+
+#nextBtn {
+    display: inline-block;
+    padding: 10px;
+    font-size: 2em;
+    border: none;
+    cursor: pointer;
+    width: 90px;
+    border-radius: 150px 150px 0 0;
+    background-color: #b3e59100;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s;
+    position: relative;
+    left: 35px;
+    &:after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;        
+        border-radius: 150px 150px 0 0;
+        z-index: -2;
+    }
+    &:before {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 0%;
+        background-color: #e9db16;
+        transition: all .3s;
+        border-radius: 150px 150px 0 0;
+        z-index: -1;
+    }
+    &:hover {
+        color: #fff;
+        &:before {
+            height: 100%;
+        }
+    }
+}
+
+// .rotated-arrow-prev {
+//     display: inline-block;
+//     transform: rotate(90deg);
+// }
+
+.rotated-arrow-next {
+    display: inline-block;
+    transform: rotate(90deg);
+}
+
+
+
+// #prevBtn {
+//     transform: rotate(-90deg) translate(0px, 49px);
+// }
+
+#nextBtn {
+    transform: rotate(90deg) translate(0px, 49px);
+}
+
+#popupContainer {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgb(241 241 241 / 39%);
+    backdrop-filter: blur(15px);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Höchste Priorität zum Überlagern */
+}
+
+/* Stil für das Popup-Fenster */
+#popupContent {
+    background-color: rgb(165 159 159 / 39%);
+    padding: 20px;
+    border-radius: 10px;
+    width: 80%;
+    height: 70%;
+    // max-width: 600px;
+    text-align: center;
+}
+
+/* Stil für den Schließen-Button */
+#closePopup {
+    position: absolute;
+    top: 5%;
+    right: 45%;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+/* Stil für die Ergebnisliste */
+#ergebnisListe {
+    color: #1c143d;
+    margin: auto;
+    font-size: xx-large;
+    font-weight: 500;
+    // max-height: 300px;
+    overflow-y: auto; /* Scrollbar bei Überlauf */
+    text-align: left;
+}

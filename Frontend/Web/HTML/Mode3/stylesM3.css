@@ -1,0 +1,268 @@
+@charset "UTF-8";
+body {
+  font-family: "Arial", sans-serif;
+  font-family: Vazirmatn, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+  background: linear-gradient(to right, #6a11cb, #3b2189);
+  color: #fff;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  background: rgba(220, 27, 241, 0.142);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Stil für den Blur-Effekt */
+.container.blurred, .nav-buttonn.blurred {
+  filter: blur(5px);
+  pointer-events: none;
+}
+
+#game-over-overlay {
+  position: fixed; /* Fixiert das Overlay im Sichtfenster */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8); /* Halbtransparentes Schwarz für den Hintergrund */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  visibility: hidden; /* Versteckt das Overlay standardmäßig */
+  z-index: 1000; /* Stellt sicher, dass das Overlay über anderen Inhalten liegt */
+}
+
+#game-over-window {
+  padding: 40px; /* Mehr Padding für eine größere Innenfläche */
+  border-radius: 15px; /* Runde Ecken */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Schatten für einen schwebenden Effekt */
+  text-align: center;
+  background-color: aliceblue;
+  /* Größe der Karte */
+  width: 80%; /* 80% der Breite des Bildschirms */
+  max-width: 500px; /* Maximalbreite, um zu große Karten zu vermeiden */
+  height: auto; /* Automatische Höhe */
+  max-height: 80%; /* Maximalhöhe, um Überlappungen zu vermeiden */
+  overflow-y: auto; /* Ermöglicht Scrollen, falls der Inhalt zu groß ist */
+}
+
+.audio-b {
+  display: flex;
+  align-content: center;
+  flex-wrap: nowrap;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.hidden {
+  display: none; /* Versteckt das Fenster */
+}
+
+/* Sicherstellen, dass das Overlay angezeigt wird, wenn es nicht mehr hidden ist */
+#game-over-overlay.visible {
+  visibility: visible; /* Zeigt das Overlay */
+  display: flex;
+}
+
+@media (max-width: 768px) {
+  #game-over-window {
+    width: 90%; /* Größerer Anteil bei kleineren Bildschirmen */
+    max-width: 90%;
+    padding: 30px; /* Weniger Padding auf kleinen Bildschirmen */
+  }
+}
+h1 {
+  font-size: 2.5em;
+  margin-bottom: 30px;
+}
+
+u {
+  color: rgb(2, 199, 28);
+}
+
+#sentence {
+  font-size: 1.5em;
+  margin-bottom: 20px;
+  color: #ffffff;
+}
+
+#wordsBedeutung, #persisch {
+  font-size: 1.8em;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #f7d29c;
+}
+
+#verb {
+  font-size: 1.8em;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: rgb(5, 212, 5);
+}
+
+.blank {
+  font-weight: bold;
+  color: #cccccc;
+}
+
+#options {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+}
+
+.option-button {
+  font-size: 1.7em;
+  background-color: rgba(255, 255, 255, 0);
+  color: #fff;
+  border: none;
+  cursor: grab;
+  transition: all 0.3s ease;
+}
+.option-button:hover {
+  transform: translateY(-5px);
+}
+.option-button:active {
+  transform: translateY(0);
+}
+
+#feedback {
+  margin-top: 20px;
+  font-size: 2.1em;
+  font-weight: bold;
+}
+
+.card-navigation {
+  display: flex;
+  align-items: center;
+}
+
+.card-content {
+  flex-grow: 1;
+  padding: 0 20px;
+}
+
+#nextBtn {
+  display: inline-block;
+  padding: 10px;
+  font-size: 2em;
+  border: none;
+  cursor: pointer;
+  width: 90px;
+  border-radius: 150px 150px 0 0;
+  background-color: rgba(179, 229, 145, 0);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s;
+  position: relative;
+  left: 35px;
+}
+#nextBtn:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 150px 150px 0 0;
+  z-index: -2;
+}
+#nextBtn:before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background-color: #e9db16;
+  transition: all 0.3s;
+  border-radius: 150px 150px 0 0;
+  z-index: -1;
+}
+#nextBtn:hover {
+  color: #fff;
+}
+#nextBtn:hover:before {
+  height: 100%;
+}
+
+.rotated-arrow-next {
+  display: inline-block;
+  transform: rotate(90deg);
+}
+
+#nextBtn {
+  transform: rotate(90deg) translate(0px, 49px);
+}
+
+#popupContainer {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(241, 241, 241, 0.39);
+  backdrop-filter: blur(15px);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; /* Höchste Priorität zum Überlagern */
+}
+
+/* Stil für das Popup-Fenster */
+#popupContent {
+  background-color: rgba(165, 159, 159, 0.39);
+  padding: 20px;
+  border-radius: 10px;
+  width: 80%;
+  height: 70%;
+  text-align: center;
+}
+
+/* Stil für den Schließen-Button */
+#closePopup {
+  position: absolute;
+  top: 5%;
+  right: 45%;
+  cursor: pointer;
+  padding: 5px 10px;
+}
+
+/* Stil für die Ergebnisliste */
+#ergebnisListe {
+  color: #1c143d;
+  margin: auto;
+  font-size: xx-large;
+  font-weight: 500;
+  overflow-y: auto; /* Scrollbar bei Überlauf */
+  text-align: left;
+}
+
+.audio-player {
+  width: 100%;
+  background-color: rgba(28, 20, 61, 0);
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0);
+}
+
+.audio-player audio {
+  width: 100%;
+  outline: none; /* Entfernt den Standard-Fokus-Rand */
+  margin-bottom: 30px;
+  margin-top: 30px;
+}
+
+.audio-player p {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #666;
+}
+
+/*# sourceMappingURL=stylesM3.css.map */

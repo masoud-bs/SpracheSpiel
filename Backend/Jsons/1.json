@@ -1,0 +1,620 @@
+[
+    {
+        "Deutsch": "höhe",
+        "Type": "اسم",
+        "Persisch": [
+            "ارتفاع",
+            "سطح"
+        ],
+        "Examples": [
+            {
+                "Deutsch": "1. Mein Tisch hat folgende Maße: Länge: 1,20 m, Breite: 0,60 m, Höhe: 0,80 m.",
+                "Persich": "1. میز من ابعاد زیر را دارد: طول: 1.2 متر، عرض: 0.6متر، ارتفاع: 0.8 متر",
+                "EVoice": "https://tts.langeek.co/read?text=TWVpbiBUaXNjaCBoYXQgZm9sZ2VuZGUgTWHDn2U6IEzDpG5nZTogMSwyMCBtLCBCcmVpdGU6IDAsNjAgbSwgSMO2aGU6IDAsODAgbS4&hash=3338226a440e54222f0a79d3bd4a4259c23dc876&lang=de&cache-only=0"
+            },
+            {
+                "Deutsch": "2. Wir fliegen jetzt in 6000m Höhe.",
+                "Persich": "2. ما حالا در ارتفاع 6000 متری پرواز می‌کنیم.",
+                "EVoice": "https://tts.langeek.co/read?text=V2lyIGZsaWVnZW4gamV0enQgaW4gNjAwMG0gSMO2aGUu&hash=12cae44f4314829e6ad514e10ccc0131b10a3f06&lang=de&cache-only=0"
+            },
+            {
+                "Deutsch": "1. Bis zu welcher Höhe ist die Spareinlage gedeckt?",
+                "Persich": "1. تا چه سطحی حساب پس انداز پوشش داده می‌شود؟",
+                "EVoice": "https://tts.langeek.co/read?text=QmlzIHp1IHdlbGNoZXIgSMO2aGUgaXN0IGRpZSBTcGFyZWlubGFnZSBnZWRlY2t0Pw&hash=2c0590e58798bcdf67a07e9cb881ee01e982e28b&lang=de&cache-only=0"
+            },
+            {
+                "Deutsch": "2. Die Höhe des Schadens wird circa 6000 Euro betragen.",
+                "Persich": "2. مقدار خسارت تقریبا 6000 یورو خواهد بود.",
+                "EVoice": "https://tts.langeek.co/read?text=RGllIEjDtmhlIGRlcyBTY2hhZGVucyB3aXJkIGNpcmNhIDYwMDAgRXVybyBiZXRyYWdlbi4&hash=5bdf6ef6a468044b797574adfd0acb2a36f5d53c&lang=de&cache-only=0"
+            }
+        ],
+        "Combinations": [],
+        "Synonym": [],
+        "Opposite": [],
+        "Voice": "https://tts.langeek.co/read?text=aMO2aGU&hash=fcd6646029f346a02d57fdc5ea08fa96ec1149a0&lang=de&cache-only=0"
+    },
+    {
+        "Deutsch": "hafen",
+        "Type": "اسم",
+        "Persisch": [
+            "بندر"
+        ],
+        "Examples": [
+            {
+                "Deutsch": "1. Das Schiff bleibt nur einen Tag im Hafen.",
+                "Persich": "1. کشتی فقط یک روز در بندر می‌ماند.",
+                "EVoice": "https://tts.langeek.co/read?text=RGFzIFNjaGlmZiBibGVpYnQgbnVyIGVpbmVuIFRhZyBpbSBIYWZlbi4&hash=1e1dafb12e291b9a64388455823adc302fe12b49&lang=de&cache-only=0"
+            },
+            {
+                "Deutsch": "2. Wenn du in Hamburg bist, musst du dir unbedingt den Hafen ansehen.",
+                "Persich": "2. اگر در هامبورگ هستی، تو باید حتما بندر را ببینی.",
+                "EVoice": "https://tts.langeek.co/read?text=V2VubiBkdSBpbiBIYW1idXJnIGJpc3QsIG11c3N0IGR1IGRpciB1bmJlZGluZ3QgZGVuIEhhZmVuIGFuc2VoZW4u&hash=01ec115433455bd340fd900cca10da2a256aa5c6&lang=de&cache-only=0"
+            }
+        ],
+        "Combinations": [],
+        "Synonym": [],
+        "Opposite": [],
+        "Voice": "https://tts.langeek.co/read?text=aGFmZW4&hash=590ab9eb4889a97b800d5509b403ce186b30d619&lang=de&cache-only=0"
+    },
+    {
+        "Deutsch": "ufer",
+        "Type": "اسم",
+        "Persisch": [
+            "ساحل"
+        ],
+        "Examples": [
+            {
+                "Deutsch": "1. Das ganze Ufer des Sees ist Naturschutzgebiet.",
+                "Persich": "1. تمام ساحل دریاچه یک منطقه حفاظت‌شده است.",
+                "EVoice": "https://tts.langeek.co/read?text=RGFzIGdhbnplIFVmZXIgZGVzIFNlZXMgaXN0IE5hdHVyc2NodXR6Z2ViaWV0Lg&hash=62b7fb3f8f18555cef31d2a50734311218882848&lang=de&cache-only=0"
+            },
+            {
+                "Deutsch": "2. Er schwimmt ans Ufer zurück.",
+                "Persich": "2. او به سمت ساحل شنا می‌کند [بر می‌گردد].",
+                "EVoice": "https://tts.langeek.co/read?text=RXIgc2Nod2ltbXQgYW5zIFVmZXIgenVyw7xjay4&hash=cd52639144375fe14c73e20f961d8f9f88baadda&lang=de&cache-only=0"
+            }
+        ],
+        "Combinations": [],
+        "Synonym": [],
+        "Opposite": [],
+        "Voice": "https://tts.langeek.co/read?text=dWZlcg&hash=28c8c9dd71b1900bf4c55271801a7607e382576f&lang=de&cache-only=0"
+    },
+    {
+        "Deutsch": "bauernhof",
+        "Type": "اسم",
+        "Persisch": [
+            "مزرعه"
+        ],
+        "Examples": [
+            {
+                "Deutsch": "1. Meine Großeltern hatten einen Bauernhof.",
+                "Persich": "1. پدربزرگ و مادربزرگ من یک مزرعه داشتند.",
+                "EVoice": "https://tts.langeek.co/read?text=TWVpbmUgR3Jvw59lbHRlcm4gaGF0dGVuIGVpbmVuIEJhdWVybmhvZi4&hash=de829f0914daecf79687cb3ceee119ee79048c77&lang=de&cache-only=0"
+            },
+            {
+                "Deutsch": "2. Zu dem Bauernhof gehören über 60 Hektar Land.",
+                "Persich": "2. مزرعه بیش از 60 هکتار زمین دارد.",
+                "EVoice": "https://tts.langeek.co/read?text=WnUgZGVtIEJhdWVybmhvZiBnZWjDtnJlbiDDvGJlciA2MCBIZWt0YXIgTGFuZC4&hash=dbf3c9e1361d8e58ce65b3fbdbb6bbe9116d0565&lang=de&cache-only=0"
+            }
+        ],
+        "Combinations": [],
+        "Synonym": [],
+        "Opposite": [],
+        "Voice": "https://tts.langeek.co/read?text=YmF1ZXJuaG9m&hash=c01ff4c31b19e5d86ddc8a7daf35b192df2131e8&lang=de&cache-only=0"
+    },
+    {
+        "Deutsch": "zelt",
+        "Type": "اسم",
+        "Persisch": [
+            "چادر (سرپناه)"
+        ],
+        "Examples": [
+            {
+                "Deutsch": "1. Baue bitte das Zelt auf.",
+                "Persich": "1. لطفا خیمه را برپا کن.",
+                "EVoice": "https://tts.langeek.co/read?text=QmF1ZSBiaXR0ZSBkYXMgWmVsdCBhdWYu&hash=d190a1d8f28422e63497c926df6e1946c63e1a73&lang=de&cache-only=0"
+            },
+            {
+                "Deutsch": "2. Wir machen Camping-Urlaub und nehmen ein Zelt mit.",
+                "Persich": "2. ما به تعطیلات اردوزنی می‌رویم و با خود یک چادر هم می‌بریم.",
+                "EVoice": "https://tts.langeek.co/read?text=V2lyIG1hY2hlbiBDYW1waW5nLVVybGF1YiB1bmQgbmVobWVuIGVpbiBaZWx0IG1pdC4&hash=f903dc33b4f9bdb2235468a18672b1479d665b4c&lang=de&cache-only=0"
+            }
+        ],
+        "Combinations": [],
+        "Synonym": [],
+        "Opposite": [],
+        "Voice": "https://tts.langeek.co/read?text=emVsdA&hash=9cf77b5bc2e17f035adc1e5f19a12ebf3657695e&lang=de&cache-only=0"
+    },
+    {
+        "Deutsch": "insel",
+        "Type": "اسم",
+        "Persisch": [
+            "جزیره"
+        ],
+        "Examples": [
+            {
+                "Deutsch": "1. Auf der Insel dürfen keine Autos fahren.",
+                "Persich": "1. بر روی جزیره هیچ ماشینی اجازه حرکت ندارد.",
+                "EVoice": "https://tts.langeek.co/read?text=QXVmIGRlciBJbnNlbCBkw7xyZmVuIGtlaW5lIEF1dG9zIGZhaHJlbi4&hash=31a92fd1d1881c00ded8df5c69d073e25702169f&lang=de&cache-only=0"
+            },
+            {
+                "Deutsch": "2. Ich würde dieses Mal gern auf einer Insel Ferien machen.",
+                "Persich": "2. من دوست دارم این بار در یک جزیره تعطیلاتم را بگذرانم.",
+                "EVoice": "https://tts.langeek.co/read?text=SWNoIHfDvHJkZSBkaWVzZXMgTWFsIGdlcm4gYXVmIGVpbmVyIEluc2VsIEZlcmllbiBtYWNoZW4u&hash=d0c402ed6c5eb6ecd0fd08585b2b26b12439ed72&lang=de&cache-only=0"
+            }
+        ],
+        "Combinations": [],
+        "Synonym": [],
+        "Opposite": [],
+        "Voice": "https://tts.langeek.co/read?text=aW5zZWw&hash=8e4d8aaa19eea29033dccf0a540440d95b4fdcf4&lang=de&cache-only=0"
+    },
+    {
+        "Deutsch": "gras",
+        "Type": "اسم",
+        "Persisch": [
+            "چمن"
+        ],
+        "Examples": [
+            {
+                "Deutsch": "1. Weil es wenig geregnet hat, ist das Gras gelb geworden.",
+                "Persich": "1. به خاطر اینکه کم باران باریده، چمن زرد شده‌است.",
+                "EVoice": "https://tts.langeek.co/read?text=V2VpbCBlcyB3ZW5pZyBnZXJlZ25ldCBoYXQsIGlzdCBkYXMgR3JhcyBnZWxiIGdld29yZGVuLg&hash=c6b236126d387f3f97b388abd182fcdc3d9a18aa&lang=de&cache-only=0"
+            },
+            {
+                "Deutsch": "2. Wir lagen den ganzen Tag im Gras.",
+                "Persich": "2. ما تمام روز در چمن دراز کشیدیم.",
+                "EVoice": "https://tts.langeek.co/read?text=V2lyIGxhZ2VuIGRlbiBnYW56ZW4gVGFnIGltIEdyYXMu&hash=53dbc9031c4f54918f9e09b6cb12d03ecfee37ab&lang=de&cache-only=0"
+            }
+        ],
+        "Combinations": [],
+        "Synonym": [],
+        "Opposite": [],
+        "Voice": "https://tts.langeek.co/read?text=Z3Jhcw&hash=33b67807b20dc8fbe95a8659d73e859aae5b2774&lang=de&cache-only=0"
+    },
+    {
+        "Deutsch": "blatt",
+        "Type": "اسم",
+        "Persisch": [
+            "برگ"
+        ],
+        "Examples": [
+            {
+                "Deutsch": "1. Die Bäume bekommen schon gelbe Blätter.",
+                "Persich": "1. برگ‌های درختان دارند زرد می‌شوند.",
+                "EVoice": "https://tts.langeek.co/read?text=RGllIELDpHVtZSBiZWtvbW1lbiBzY2hvbiBnZWxiZSBCbMOkdHRlci4&hash=d226ca15c4a188f71c36b3d7c26145b0f611e71d&lang=de&cache-only=0"
+            },
+            {
+                "Deutsch": "2. In diesem Jahr sind die Blätter sehr früh von den Bäumen gefallen.",
+                "Persich": "2. امسال برگ‌ها خیلی زود از درختان ریختند.",
+                "EVoice": "https://tts.langeek.co/read?text=SW4gZGllc2VtIEphaHIgc2luZCBkaWUgQmzDpHR0ZXIgc2VociBmcsO8aCB2b24gZGVuIELDpHVtZW4gZ2VmYWxsZW4u&hash=5af51563a615d18f34acf931cfd7e28e241824f5&lang=de&cache-only=0"
+            }
+        ],
+        "Combinations": [],
+        "Synonym": [],
+        "Opposite": [],
+        "Voice": "https://tts.langeek.co/read?text=YmxhdHQ&hash=344cab5495300bef06c48b251f178ff6fe1e1c63&lang=de&cache-only=0"
+    },
+    {
+        "Deutsch": "wiese",
+        "Type": "اسم",
+        "Persisch": [
+            "چمنزار"
+        ],
+        "Examples": [
+            {
+                "Deutsch": "1. Hinter dem Haus ist eine große Wiese.",
+                "Persich": "1. پشت خانه یک چمنزار بزرگ است.",
+                "EVoice": "https://tts.langeek.co/read?text=SGludGVyIGRlbSBIYXVzIGlzdCBlaW5lIGdyb8OfZSBXaWVzZS4&hash=64b54e3aeb761bd8dcfaae15ba95ba72d81fc285&lang=de&cache-only=0"
+            },
+            {
+                "Deutsch": "2. Vor unserem Haus ist eine Wiese mit Bäumen.",
+                "Persich": "2. روبروی خانه ما یک چمنزار با درخت است.",
+                "EVoice": "https://tts.langeek.co/read?text=Vm9yIHVuc2VyZW0gSGF1cyBpc3QgZWluZSBXaWVzZSBtaXQgQsOkdW1lbi4&hash=ec6186290e3cae939a445dfb44b51b2366c24554&lang=de&cache-only=0"
+            }
+        ],
+        "Combinations": [],
+        "Synonym": [],
+        "Opposite": [],
+        "Voice": "https://tts.langeek.co/read?text=d2llc2U&hash=7f2ab6609c9d336378fe080217e9b15439173d0d&lang=de&cache-only=0"
+    },
+    {
+        "Deutsch": "gebirge",
+        "Type": "اسم",
+        "Persisch": [
+            "رشته کوه"
+        ],
+        "Examples": [
+            {
+                "Deutsch": "1. Die Berge in diesem Gebirge sind nicht sehr hoch.",
+                "Persich": "1. کوه‌ها در این رشته کوه خیلی بلند نیستند.",
+                "EVoice": "https://tts.langeek.co/read?text=RGllIEJlcmdlIGluIGRpZXNlbSBHZWJpcmdlIHNpbmQgbmljaHQgc2VociBob2NoLg&hash=16d6c0a38e10250a4e0a494d71b294c09761bb74&lang=de&cache-only=0"
+            },
+            {
+                "Deutsch": "2. Wir haben unseren Urlaub im Gebirge verbracht.",
+                "Persich": "2. ما تعطیلاتمان را در کوهستان گذراندیم.",
+                "EVoice": "https://tts.langeek.co/read?text=V2lyIGhhYmVuIHVuc2VyZW4gVXJsYXViIGltIEdlYmlyZ2UgdmVyYnJhY2h0Lg&hash=709db2dca5f1e8f0d90141f38c3e2ab1253f674f&lang=de&cache-only=0"
+            }
+        ],
+        "Combinations": [],
+        "Synonym": [],
+        "Opposite": [],
+        "Voice": "https://tts.langeek.co/read?text=Z2ViaXJnZQ&hash=2a0cefa969c2041a5bc242d2e4739e86b8771848&lang=de&cache-only=0"
+    },
+    {
+        "Deutsch": "küste",
+        "Type": "اسم",
+        "Persisch": [
+            "ساحل"
+        ],
+        "Examples": [
+            {
+                "Deutsch": "1. Die Bewohner der Küste wurden vor Hochwasser gewarnt.",
+                "Persich": "1. به ساکنین ساحل در مورد بالاآمدن سطح آب هشدار داده شد.",
+                "EVoice": "https://tts.langeek.co/read?text=RGllIEJld29obmVyIGRlciBLw7xzdGUgd3VyZGVuIHZvciBIb2Nod2Fzc2VyIGdld2FybnQu&hash=0ff2055def13fa68f386d15b32ad4cd26a02c4ae&lang=de&cache-only=0"
+            },
+            {
+                "Deutsch": "2. Unser Dorf liegt direkt an der Küste.",
+                "Persich": "2. روستای ما دقیقا کنار ساحل است.",
+                "EVoice": "https://tts.langeek.co/read?text=VW5zZXIgRG9yZiBsaWVndCBkaXJla3QgYW4gZGVyIEvDvHN0ZS4&hash=b114d7b442d27e592e8aaecfc43f1c3e8e2aa670&lang=de&cache-only=0"
+            }
+        ],
+        "Combinations": [],
+        "Synonym": [],
+        "Opposite": [],
+        "Voice": "https://tts.langeek.co/read?text=a8O8c3Rl&hash=5386a0f7f3b25d10c48d57ad4bd765312b03d9a4&lang=de&cache-only=0"
+    },
+    {
+        "Deutsch": "tal",
+        "Type": "اسم",
+        "Persisch": [
+            "دره"
+        ],
+        "Examples": [
+            {
+                "Deutsch": "1. Das Tal ist mit dem Auto schwer zu erreichen.",
+                "Persich": "1. دسترسی به این دره با ماشین سخت است.",
+                "EVoice": "https://tts.langeek.co/read?text=RGFzIFRhbCBpc3QgbWl0IGRlbSBBdXRvIHNjaHdlciB6dSBlcnJlaWNoZW4u&hash=cf6b5c15e0c9620923bf99acc67651b9f25effbf&lang=de&cache-only=0"
+            },
+            {
+                "Deutsch": "2. Unser Dorf liegt in einem Tal.",
+                "Persich": "2. روستای ما در یک دره قرار دارد.",
+                "EVoice": "https://tts.langeek.co/read?text=VW5zZXIgRG9yZiBsaWVndCBpbiBlaW5lbSBUYWwu&hash=c719d28a044b68f2ed7d21fa2e76d332031f066a&lang=de&cache-only=0"
+            }
+        ],
+        "Combinations": [],
+        "Synonym": [],
+        "Opposite": [],
+        "Voice": "https://tts.langeek.co/read?text=dGFs&hash=2423bdc7a3a7273cda56d124c2004039eed57ab9&lang=de&cache-only=0"
+    },
+    {
+        "Deutsch": "stein",
+        "Type": "اسم",
+        "Persisch": [
+            "سنگ"
+        ],
+        "Examples": [
+            {
+                "Deutsch": "1. Die Kinder werfen Steine ins Wasser.",
+                "Persich": "1. بچه‌ها سنگ‌ها را در آب پرت می‌کنند.",
+                "EVoice": "https://tts.langeek.co/read?text=RGllIEtpbmRlciB3ZXJmZW4gU3RlaW5lIGlucyBXYXNzZXIu&hash=231e910e7950ddc07508946b4a7283b9cc3f9407&lang=de&cache-only=0"
+            },
+            {
+                "Deutsch": "2. In der Erde in unserem Garten sind leider viele Steine.",
+                "Persich": "2. در زمین باغچه ما متاسفانه سنگ‌های زیادی هست.",
+                "EVoice": "https://tts.langeek.co/read?text=SW4gZGVyIEVyZGUgaW4gdW5zZXJlbSBHYXJ0ZW4gc2luZCBsZWlkZXIgdmllbGUgU3RlaW5lLg&hash=6fe8649027c30ba855aa60ea4bd8d0a8d0a92787&lang=de&cache-only=0"
+            }
+        ],
+        "Combinations": [],
+        "Synonym": [],
+        "Opposite": [],
+        "Voice": "https://tts.langeek.co/read?text=c3RlaW4&hash=d7661d68e8b89f5224e72a893cd5be3b2e442d94&lang=de&cache-only=0"
+    },
+    {
+        "Deutsch": "pflanze",
+        "Type": "اسم",
+        "Persisch": [
+            "گیاه"
+        ],
+        "Examples": [
+            {
+                "Deutsch": "1. Für trockenes Klima ist die Pflanze nicht geeignet.",
+                "Persich": "1. برای آب و هوای خشک این گیاه مناسب نیست.",
+                "EVoice": "https://tts.langeek.co/read?text=RsO8ciB0cm9ja2VuZXMgS2xpbWEgaXN0IGRpZSBQZmxhbnplIG5pY2h0IGdlZWlnbmV0Lg&hash=13fbcf26396b3d50e328c9ce4e3173c765e5f3e8&lang=de&cache-only=0"
+            },
+            {
+                "Deutsch": "2. Wenn wir im Urlaub sind, gießt die Nachbarin unsere Pflanzen.",
+                "Persich": "2. وقتی ما مسافرت هستیم، همسایه به گیاهانمان آب می دهد.",
+                "EVoice": "https://tts.langeek.co/read?text=V2VubiB3aXIgaW0gVXJsYXViIHNpbmQsIGdpZcOfdCBkaWUgTmFjaGJhcmluIHVuc2VyZSBQZmxhbnplbi4&hash=5b926e58497277767bfaa6bfa68e8fb79b7cf3f9&lang=de&cache-only=0"
+            }
+        ],
+        "Combinations": [],
+        "Synonym": [],
+        "Opposite": [],
+        "Voice": "https://tts.langeek.co/read?text=cGZsYW56ZQ&hash=ef448a51a9423a20f45928727955a6f4cf0b2cbc&lang=de&cache-only=0"
+    },
+    {
+        "Deutsch": "hügel",
+        "Type": "اسم",
+        "Persisch": [
+            "تپه"
+        ],
+        "Examples": [
+            {
+                "Deutsch": "1. Auf diesem Hügel machen wir eine Pause.",
+                "Persich": "1. در بالای این تپه ها یک استراحت می کنیم.",
+                "EVoice": "https://tts.langeek.co/read?text=QXVmIGRpZXNlbSBIw7xnZWwgbWFjaGVuIHdpciBlaW5lIFBhdXNlLg&hash=b4cfe2fdcb2ff06867948eaea7c23f35f33190b1&lang=de&cache-only=0"
+            },
+            {
+                "Deutsch": "2. Wegen ihrer vielen kleinen Hügel ist die Landschaft sehr schön.",
+                "Persich": "2. به خاطر تپه های کوچک بسیار زیادش، این چشم انداز بسیار زیباست.",
+                "EVoice": "https://tts.langeek.co/read?text=V2VnZW4gaWhyZXIgdmllbGVuIGtsZWluZW4gSMO8Z2VsIGlzdCBkaWUgTGFuZHNjaGFmdCBzZWhyIHNjaMO2bi4&hash=10b543c582ef3754c86dd8c2d2cdbf9ec6a0e2d6&lang=de&cache-only=0"
+            }
+        ],
+        "Combinations": [],
+        "Synonym": [],
+        "Opposite": [],
+        "Voice": "https://tts.langeek.co/read?text=aMO8Z2Vs&hash=c59252909f31e658e141f942f1d8742e6ea77293&lang=de&cache-only=0"
+    },
+    {
+        "Deutsch": "rasen",
+        "Type": "اسم",
+        "Persisch": [
+            "چمن"
+        ],
+        "Examples": [
+            {
+                "Deutsch": "1. Bitte den Rasen nicht betreten!",
+                "Persich": "1. لطفا وارد چمن نشوید!",
+                "EVoice": "https://tts.langeek.co/read?text=Qml0dGUgZGVuIFJhc2VuIG5pY2h0IGJldHJldGVuIQ&hash=bd6ac04b36718b99b6e8498edab129d51924a246&lang=de&cache-only=0"
+            }
+        ],
+        "Combinations": [],
+        "Synonym": [],
+        "Opposite": [],
+        "Voice": "https://tts.langeek.co/read?text=cmFzZW4&hash=75ae13517a8148587a036b529075bcd14ada9454&lang=de&cache-only=0"
+    },
+    {
+        "Deutsch": "ozean",
+        "Type": "اسم",
+        "Persisch": [
+            "اقیانوس"
+        ],
+        "Examples": [
+            {
+                "Deutsch": "1. Dieses Schiff fährt über den Atlantischen Ozean.",
+                "Persich": "1. این کشتی از میان اقیانوس اطلس عبور می کند.",
+                "EVoice": "https://tts.langeek.co/read?text=RGllc2VzIFNjaGlmZiBmw6RocnQgw7xiZXIgZGVuIEF0bGFudGlzY2hlbiBPemVhbi4&hash=e55df1a89f0a6375334552977d5363431523d564&lang=de&cache-only=0"
+            },
+            {
+                "Deutsch": "2. Er ist mit einem kleinen Segelboot über den lndischen Ozean gefahren.",
+                "Persich": "2. او با یک قایق کوچک از اقیانوس هند عبور کرد.",
+                "EVoice": "https://tts.langeek.co/read?text=RXIgaXN0IG1pdCBlaW5lbSBrbGVpbmVuIFNlZ2VsYm9vdCDDvGJlciBkZW4gbG5kaXNjaGVuIE96ZWFuIGdlZmFocmVuLg&hash=7b4722d00a3aa06bd254876c9d1a0c6c23eac26c&lang=de&cache-only=0"
+            }
+        ],
+        "Combinations": [],
+        "Synonym": [],
+        "Opposite": [],
+        "Voice": "https://tts.langeek.co/read?text=b3plYW4&hash=51f09952be2fae7c5e3fbb550b536d912aab4bcc&lang=de&cache-only=0"
+    },
+    {
+        "Deutsch": "staub",
+        "Type": "اسم",
+        "Persisch": [
+            "گرد و خاک"
+        ],
+        "Examples": [
+            {
+                "Deutsch": "1. Ich habe überall Staub gewischt.",
+                "Persich": "1. من در همه‌جا گرد و خاک را تمیز کردم.",
+                "EVoice": "https://tts.langeek.co/read?text=SWNoIGhhYmUgw7xiZXJhbGwgU3RhdWIgZ2V3aXNjaHQu&hash=ce79ce2ec23166878fd1f7c6ed6152b283e4e516&lang=de&cache-only=0"
+            },
+            {
+                "Deutsch": "2. Unter dem Schrank liegt viel Staub.",
+                "Persich": "2. زیر کابینت پر از گرد و خاک است.",
+                "EVoice": "https://tts.langeek.co/read?text=VW50ZXIgZGVtIFNjaHJhbmsgbGllZ3QgdmllbCBTdGF1Yi4&hash=2ce9c498d9ff31865a4b1b32427e0acf7a6ea6cd&lang=de&cache-only=0"
+            }
+        ],
+        "Combinations": [],
+        "Synonym": [],
+        "Opposite": [],
+        "Voice": "https://tts.langeek.co/read?text=c3RhdWI&hash=a28ba18981c2f0afaedd9ba69e2edc7a5c5d4abb&lang=de&cache-only=0"
+    },
+    {
+        "Deutsch": "feld",
+        "Type": "اسم",
+        "Persisch": [
+            "دشت"
+        ],
+        "Examples": [
+            {
+                "Deutsch": "1. Auf diesem Feld wächst Gemüse.",
+                "Persich": "1. در این مزرعه سبزیجات رشد می‌کند.",
+                "EVoice": "https://tts.langeek.co/read?text=QXVmIGRpZXNlbSBGZWxkIHfDpGNoc3QgR2Vtw7xzZS4&hash=b792bf96ea102b1cf7738f7a59829faacc5b795c&lang=de&cache-only=0"
+            },
+            {
+                "Deutsch": "2. Das Getreide steht noch auf den Feldern.",
+                "Persich": "2. غلات هنوز در مزرعه‌ها هستند.",
+                "EVoice": "https://tts.langeek.co/read?text=RGFzIEdldHJlaWRlIHN0ZWh0IG5vY2ggYXVmIGRlbiBGZWxkZXJuLg&hash=78196fffb58f668bfc976db2656494514583a94a&lang=de&cache-only=0"
+            }
+        ],
+        "Combinations": [],
+        "Synonym": [
+            "Acker",
+            "Flur",
+            "Scholle"
+        ],
+        "Opposite": [],
+        "Voice": "https://tts.langeek.co/read?text=ZmVsZA&hash=03859a8df9ecbcb8ca8507ac8f8423b3410bfb1c&lang=de&cache-only=0"
+    },
+    {
+        "Deutsch": "gegend",
+        "Type": "اسم",
+        "Persisch": [
+            "منطقه"
+        ],
+        "Examples": [
+            {
+                "Deutsch": "1. Der Schwarzwald ist eine sehr schöne Gegend.",
+                "Persich": "1. \"شوارتزوالد\" منطقه خیلی زیبایی است.",
+                "EVoice": "https://tts.langeek.co/read?text=RGVyIFNjaHdhcnp3YWxkIGlzdCBlaW5lIHNlaHIgc2Now7ZuZSBHZWdlbmQu&hash=48ab0e3ecfc536626314aa8f61cdea0d684a7857&lang=de&cache-only=0"
+            },
+            {
+                "Deutsch": "2. Die Schule muss hier in der Gegend sein.",
+                "Persich": "2. مدرسه باید اینجا در این منطقه باشد.",
+                "EVoice": "https://tts.langeek.co/read?text=RGllIFNjaHVsZSBtdXNzIGhpZXIgaW4gZGVyIEdlZ2VuZCBzZWluLg&hash=7933cd761bd505745385a0a4bd01dc45351e5ae7&lang=de&cache-only=0"
+            },
+            {
+                "Deutsch": "3. In unserer Gegend gibt es viele Industrieunternehmen.",
+                "Persich": "3. در منطقه ما شرکتهای صنعتی زیادی هستند.",
+                "EVoice": "https://tts.langeek.co/read?text=SW4gdW5zZXJlciBHZWdlbmQgZ2lidCBlcyB2aWVsZSBJbmR1c3RyaWV1bnRlcm5laG1lbi4&hash=a54be679fee7af88e78c8425eefd7402877f7c55&lang=de&cache-only=0"
+            }
+        ],
+        "Combinations": [],
+        "Synonym": [],
+        "Opposite": [],
+        "Voice": "https://tts.langeek.co/read?text=Z2VnZW5k&hash=5743047a46fa14953ed389c18c473a7c98482ec2&lang=de&cache-only=0"
+    },
+    {
+        "Deutsch": "öko",
+        "Type": "صفت",
+        "Persisch": [
+            "مناسب برای محیط زیست"
+        ],
+        "Examples": [
+            {
+                "Deutsch": "1. ökologischer Anbau",
+                "Persich": "1. کشاورزی ارگانیک [کشاورزی بدون استفاده از کود صنعتی]",
+                "EVoice": "https://tts.langeek.co/read?text=w7Zrb2xvZ2lzY2hlciBBbmJhdQ&hash=1224d5fabbb965706ab55e8728a02ff855030b83&lang=de&cache-only=0"
+            },
+            {
+                "Deutsch": "2. Ökostrom",
+                "Persich": "2. برق تولید شده از منابع تجدید پذیر",
+                "EVoice": "https://tts.langeek.co/read?text=w5Zrb3N0cm9t&hash=31729dcaf2e48c7c43ecdfb6376985338f286527&lang=de&cache-only=0"
+            }
+        ],
+        "Combinations": [],
+        "Synonym": [],
+        "Opposite": [],
+        "Voice": "https://tts.langeek.co/read?text=w7Zrbw&hash=cf67aa2530aa8e9611830b5326fe4cf4c4116cf2&lang=de&cache-only=0"
+    },
+    {
+        "Deutsch": "blühen",
+        "Type": "فعل",
+        "Persisch": [
+            "شکفتن"
+        ],
+        "Examples": [
+            {
+                "Deutsch": "1. Die Bäume blühen schon. Es ist Frühling.",
+                "Persich": "1. درختان دارند شکوفه می‌دهند. این بهار است. [بهار شده‌است.]",
+                "EVoice": "https://tts.langeek.co/read?text=RGllIELDpHVtZSBibMO8aGVuIHNjaG9uLiBFcyBpc3QgRnLDvGhsaW5nLg&hash=cd42c3a096f3069bfc04f0c3b71fa4e9f2d1e949&lang=de&cache-only=0"
+            },
+            {
+                "Deutsch": "2. Diese Blume blüht im Herbst.",
+                "Persich": "2. این گل در پاییز می‌شکفد.",
+                "EVoice": "https://tts.langeek.co/read?text=RGllc2UgQmx1bWUgYmzDvGh0IGltIEhlcmJzdC4&hash=3372674f02f3dcfed643b2cb2f99ee08aaed7374&lang=de&cache-only=0"
+            }
+        ],
+        "Combinations": [],
+        "Synonym": [],
+        "Opposite": [],
+        "Voice": "https://tts.langeek.co/read?text=YmzDvGhlbg&hash=bd2c71cf2f4a50a31f1d6adbba72880d89061a14&lang=de&cache-only=0"
+    },
+    {
+        "Deutsch": "frieren",
+        "Type": "فعل",
+        "Persisch": [
+            "احساس سرما کردن"
+        ],
+        "Examples": [
+            {
+                "Deutsch": "1. Wenn du frierst, kannst du meine Jacke haben.",
+                "Persich": "1. زمانی که تو احساس سرما کردی، می توانی کاپشن من را بگیری.",
+                "EVoice": "https://tts.langeek.co/read?text=V2VubiBkdSBmcmllcnN0LCBrYW5uc3QgZHUgbWVpbmUgSmFja2UgaGFiZW4u&hash=19d33afaf741b8b5fe6a514811f6e45b27cec197&lang=de&cache-only=0"
+            },
+            {
+                "Deutsch": "2. Wenn Sie frieren, mache ich das Fenster wieder zu.",
+                "Persich": "2. اگر احساس سرما می‌کنید، من دوباره پنجره را ببندم.",
+                "EVoice": "https://tts.langeek.co/read?text=V2VubiBTaWUgZnJpZXJlbiwgbWFjaGUgaWNoIGRhcyBGZW5zdGVyIHdpZWRlciB6dS4&hash=01c71a2bb415e8d7fbba6f91566d726f4cb05000&lang=de&cache-only=0"
+            }
+        ],
+        "Combinations": [],
+        "Synonym": [],
+        "Opposite": [],
+        "Voice": "https://tts.langeek.co/read?text=ZnJpZXJlbg&hash=42b6c79d8b4b4b405fed1fa06403c722784211ec&lang=de&cache-only=0"
+    },
+    {
+        "Deutsch": "fließen",
+        "Type": "فعل",
+        "Persisch": [
+            "جاری بودن"
+        ],
+        "Examples": [
+            {
+                "Deutsch": "1. Der Bach fließt sehr langsam.",
+                "Persich": "1. جویبار بسیار آرام در جریان است.",
+                "EVoice": "https://tts.langeek.co/read?text=RGVyIEJhY2ggZmxpZcOfdCBzZWhyIGxhbmdzYW0u&hash=2f564b72440ef0928ff1a7f6800d943d1c1f3296&lang=de&cache-only=0"
+            },
+            {
+                "Deutsch": "2. Dieser Fluss fließt in die Nordsee.",
+                "Persich": "2. این رودخانه به دریای شمال جاری است. [جاری می شود]",
+                "EVoice": "https://tts.langeek.co/read?text=RGllc2VyIEZsdXNzIGZsaWXDn3QgaW4gZGllIE5vcmRzZWUu&hash=2c0884e214a7567c3da9b2b34fa1c3dd81273801&lang=de&cache-only=0"
+            }
+        ],
+        "Combinations": [],
+        "Synonym": [],
+        "Opposite": [],
+        "Voice": "https://tts.langeek.co/read?text=ZmxpZcOfZW4&hash=a901f384961d63a7449b057b921cbf01449e75ee&lang=de&cache-only=0"
+    },
+    {
+        "Deutsch": "pflanzen",
+        "Type": "فعل",
+        "Persisch": [
+            "کاشتن"
+        ],
+        "Examples": [
+            {
+                "Deutsch": "1. Die Bäume müssen im Herbst gepflanzt werden.",
+                "Persich": "1. درخت‌ها باید در پاییز کاشته شوند.",
+                "EVoice": "https://tts.langeek.co/read?text=RGllIELDpHVtZSBtw7xzc2VuIGltIEhlcmJzdCBnZXBmbGFuenQgd2VyZGVuLg&hash=32416e1833f7b26902e31cf8ee2c83f46699ad21&lang=de&cache-only=0"
+            },
+            {
+                "Deutsch": "2. Lass uns einen Baum pflanzen!",
+                "Persich": "2. بیایید یک درخت بکاریم!",
+                "EVoice": "https://tts.langeek.co/read?text=TGFzcyB1bnMgZWluZW4gQmF1bSBwZmxhbnplbiE&hash=619ac8b6d25e9c5487f519bee93948ccece77699&lang=de&cache-only=0"
+            }
+        ],
+        "Combinations": [],
+        "Synonym": [],
+        "Opposite": [],
+        "Voice": "https://tts.langeek.co/read?text=cGZsYW56ZW4&hash=833970626e1450f12476b0b92ca4d7de36685250&lang=de&cache-only=0"
+    },
+    {
+        "Deutsch": "stechen",
+        "Type": "فعل",
+        "Persisch": [
+            "نیش زدن"
+        ],
+        "Examples": [
+            {
+                "Deutsch": "1. Ich bin von einer Biene gestochen worden.",
+                "Persich": "1. من توسط یک زنبور گزیده شدم.",
+                "EVoice": "https://tts.langeek.co/read?text=SWNoIGJpbiB2b24gZWluZXIgQmllbmUgZ2VzdG9jaGVuIHdvcmRlbi4&hash=b71483087afe9c16dcade4d9f46846e0949d57f5&lang=de&cache-only=0"
+            },
+            {
+                "Deutsch": "2. Stefan wird beim Zelten immer von den Mücken gestochen.",
+                "Persich": "2. \"استفان\" همیشه موقع اردو به وسیله پشه ها گزیده می شود.",
+                "EVoice": "https://tts.langeek.co/read?text=U3RlZmFuIHdpcmQgYmVpbSBaZWx0ZW4gaW1tZXIgdm9uIGRlbiBNw7xja2VuIGdlc3RvY2hlbi4&hash=b6c28a04619f7f14ddccc004b759c54f97ff592b&lang=de&cache-only=0"
+            },
+            {
+                "Deutsch": "3. Vorsicht, die Pflanze sticht!",
+                "Persich": "3. احتیاط کنید، این گیاه نیش می زند.",
+                "EVoice": "https://tts.langeek.co/read?text=Vm9yc2ljaHQsIGRpZSBQZmxhbnplIHN0aWNodCE&hash=4f34cc86124baa489380887b5af3a1daab205134&lang=de&cache-only=0"
+            }
+        ],
+        "Combinations": [],
+        "Synonym": [],
+        "Opposite": [],
+        "Voice": "https://tts.langeek.co/read?text=c3RlY2hlbg&hash=0f9ebbcc6abefb10cde5463b7479cffa1a431d37&lang=de&cache-only=0"
+    }
+]

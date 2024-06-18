@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
+<script src="https://unpkg.com/de-compromise"></script>
+<script>
+  let example = "Ich muss unser Treffen leider absagen, weil ich krank geworden bin .";
+  let verb = "absagen";
+
+  // let verb = "zusammenkommen";
+  // let example = "Sie kamen jeden Tag zusammen, um für die Prüfung zu lernen .";
+
+  let doc = deCompromise(verb);
+  let verbFormsObj = doc.verbs().conjugate();
+  console.log(verbFormsObj);
+</script>

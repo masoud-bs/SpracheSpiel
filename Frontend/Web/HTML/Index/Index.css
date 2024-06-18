@@ -1,0 +1,117 @@
+
+body {
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    color: #fff;
+}
+#nameContainer, #levelContainer, #gameContainer, #limitContainer {
+    text-align: center;
+    background: rgba(220, 27, 241, 0.142);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    display: none;
+}
+h1 {
+    font-size: 2.5em;
+    margin-bottom: 30px;
+}
+.input-field {
+    padding: 10px;
+    font-size: 1.2em;
+    margin-bottom: 20px;
+    border: none;
+    border-radius: 5px;
+}
+.submit-button {
+    display: inline-block;
+    margin: 15px;
+    padding: 20px 40px;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1.5em;
+}
+.submit-button:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-5px);
+}
+.submit-button:active {
+    transform: translateY(0);
+    background-color: rgba(255, 255, 255, 0.5);
+}
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 20px;
+    width: 80vw;
+    height: 60vh;
+}
+.grid-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 1.5em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #fff;
+}
+.grid-item:hover {
+    transform: translateY(-5px);
+}
+.grid-item:active {
+    transform: translateY(0);
+}
+.level-a1 {
+    background-color: rgb(76, 244, 168);
+}
+.level-a2 {
+    background-color: rgb(54, 179, 123);
+}
+.level-b1 {
+    background-color: rgb(232, 252, 50);
+}
+.level-b2 {
+    background-color: rgb(187, 195, 46);
+}
+.level-c1 {
+    background-color: #f09525;
+}
+.level-mixed {
+    background: linear-gradient(135deg, rgb(76, 244, 168), rgb(54, 179, 123), rgb(232, 252, 50), rgb(187, 195, 46), #f09525);
+}
+
+#loadingSpinner {
+    display: none; /* Ausblenden des Spinners, standardmäßig */
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+}
+
+/* Spinner-Stile */
+.spinner {
+    border: 16px solid #f3f3f3; /* Light grey */
+    border-top: 16px solid #3498db; /* Blue */
+    border-radius: 50%;
+    width: 120px;
+    height: 120px;
+    animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+   

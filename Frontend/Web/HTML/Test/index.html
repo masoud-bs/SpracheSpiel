@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+<script src="https://unpkg.com/de-compromise"></script>
+<script>
+    let doc = deCompromise('wegrennen');
+    let verbFormsObj = doc.verbs().conjugate();
+    console.log(doc);
+    console.log(verbFormsObj);
+
+    getAllVerbForms(verbFormsObj);
+
+    async function getAllVerbForms(verbObj) {
+    let verbForms = [];
+    try {
+      if (verbObj.infinitive) {
+        verbForms.push(verbObj?.infinitive ?? 'default value');
+        // verbForms.push(verbObj.infinitive);
+      }
+    } catch (error) {
+      console.log('error', error);
+      console.log('verbObj => ', verbObj);
+      console.log('typ => ', typeof verbObj);
+    }
+
+    if (verbObj.presentTense) {
+      Object.keys(verbObj.presentTense).forEach(key => verbForms.push(verbObj.presentTense[key]));
+    }
+    if (verbObj.pastTense) {
+      Object.keys(verbObj.pastTense).forEach(key => verbForms.push(verbObj.pastTense[key]));
+    }
+    if (verbObj.subjunctive1) {
+      Object.keys(verbObj.subjunctive1).forEach(key => verbForms.push(verbObj.subjunctive1[key]));
+    }
+    if (verbObj.subjunctive2) {
+      Object.keys(verbObj.subjunctive2).forEach(key => verbForms.push(verbObj.subjunctive2[key]));
+    }
+    if (verbObj.imperative) {
+      Object.keys(verbObj.imperative).forEach(key => verbForms.push(verbObj.imperative[key]));
+    }
+    if (verbObj.pastParticiple) {
+      verbForms.push(verbObj.pastParticiple);
+    }
+    if (verbObj.presentParticiple) {
+      verbForms.push(verbObj.presentParticiple);
+    }
+
+    console.log(verbForms);
+}
+
+</script>
+</html>

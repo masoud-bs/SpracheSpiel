@@ -1,4 +1,4 @@
-let m1Org, m1Copy, example, words;
+let m1Org, m1Copy, example, words, objekt, persisch;
 let counter = 0, punkt = 50;
 let live = 5;
 let history = [], randomIndex = [], removedWords = [];
@@ -43,6 +43,7 @@ async function loadJSONData() {
 
 
 function listVorbereiten() {
+    // objekt = m1Org[counter];
     initializeExercise(m1Org[counter]);
 }
 
@@ -50,33 +51,36 @@ function findeVerb(objekt) {
     randomIndex = [], removedWords = [];
     objekt.D = objekt.D.replace(/\u00AD/g, '');
     example = objekt.Deutsch.replace(/ß/g, "ss");
-    example = example.toLowerCase();
+    // example = example.toLowerCase();
     example = example.replace(',', " ,");
     words = example.split(" ");
     let len = objekt.Verbs.length;
     
     if (len == 0){
-        let makeVerb;
-        do {
-            makeVerb = Math.floor(Math.random() * words.length);
-        } while (words[makeVerb].length < 4);
-            objekt.Verbs.push(words[makeVerb]);
+        counter++;
+        listVorbereiten();
     } else {
         for (let i = 0; i < len; i++) {
             let element = objekt.Verbs[i];
             objekt.Verbs[i] = element.replace(/ß/g, "ss");
+            // objekt.Verbs[i] = element.toLowerCase();
         }
     }   
 }
 
 
-function createSpan(words, verbs) {
+function createSpan(words, verbs) { 
+    let breakloop = false;
     for (let i = 0; i < words.length; i++) {
-
-        if (verbs.includes(words[i])) {
+        let elem = words[i].toLowerCase();
+        if (verbs.includes(elem)) {
             randomIndex.push([i]);
             removedWords.push(words[i]);
             words[i] = '<span class="blank">____</span>';
+            breakloop = true;
+        }
+        if (breakloop) {
+            break;
         }
     }
 }
@@ -133,8 +137,8 @@ function deleteOptions(optionsContainer) {
     feedback.textContent = '';
 }
 
-function initializeExercise(objekt) {
-
+function initializeExercise(obj) {
+    objekt = obj;
     findeVerb(objekt);
     createSpan(words, objekt.Verbs);
     createElements(objekt);
@@ -169,6 +173,14 @@ function checkAnswer(selectedWord, removedWord , index, objekt) {
         
         document.getElementById("wordsBedeutung").innerHTML = objekt.P;
         document.getElementById("verb").innerHTML = objekt.D;
+
+        //checkbox Check
+        const checkbox = document.getElementById("inputCheckbox");
+        if (checkbox.checked) {
+            setTimeout(() => {
+                navButton('ArrowRight');
+            }, 1000);
+        }
         
     } else {
         feedback.textContent = "Falsch, versuch es noch einmal.";
@@ -185,11 +197,37 @@ function checkAnswer(selectedWord, removedWord , index, objekt) {
     if (!indexExists) {
         history.push({index: counter, antwort: answerStatus});
         answerStatus === 'Richtig' ? punkt += 10 : null;
+        if (punkt % 100 === 0){
+            addHearts();
+        }
         info.textContent = `Deine Punkte is : ${punkt}`;
     }
 
     
 }
+
+function addHearts() {
+    const heartsContainer = document.getElementById('heartsContainer');
+    let images = heartsContainer.getElementsByTagName('img');
+
+    for (let i = 0; i <= images.length -1; i++) {
+            
+        if (images[i].src == "http://localhost:3000/heartLost.png") {
+            
+            images[i].src = "http://localhost:3000/heart.png"
+            console.log('GHALBBBB', images[i].src);
+            break;
+        }
+
+    }
+}
+
+document.addEventListener('keydown', function(event) {
+    
+    if (event.key === 'ArrowRight') {
+        navButton('ArrowRight');
+    }
+});
             
 function navButton(button){
     if (button === 'prev') {
@@ -308,17 +346,46 @@ function menu() {
 
 function endGame() {
     activateBlur();
-    showGameOver();
+    disabledButton();
+    // showGameOver();
+}
+
+function disabledButton() {
+
+    let boxes = document.getElementsByClassName('box-container');
+    for (let box of boxes) {
+        let buttons = box.getElementsByTagName('button');
+        let images = box.getElementsByTagName('img');
+        for (let button of buttons) {
+            button.disabled = true;
+        }
+        for (let image of images) {
+            image.disabled = true;
+        }
+    }
+
+    document.getElementById('nextBtn').disabled= true;
 }
 
 function activateBlur() {
-    // Füge die Blur-Klasse zum Body hinzu
-    // document.body.classList.add('blurred');
-    document.querySelector('.container').classList.add('blurred');
-    document.querySelector('.nav-buttonn').classList.add('blurred');
-    
+    // document.getElementById('nextBtn').style.filter= 'blur(15px)';
+    // let box = document.getElementsByClassName('box-container');
+    // // document.getElementsById('game-over-overlay').display = 'block';
+
+    // // box[0].style.filter= 'grayscale(2)';
+    // box[0].style.filter= 'blur(15px) grayscale(1)';
+    let gOver = document.querySelector(".gameOver");
+    let pageCover = document.querySelector(".pageCover");
+    let container = document.querySelector(".box-container");
+
+    gOver.classList.remove("hidden");
+    pageCover.classList.remove("hidden"); 
+    container.addEventListener("focused", preventFocus);
 }
 
+function preventFocus (evt){
+    evt.preventDefault();
+  }
 function closePopup() {
     document.getElementById('popupContainer').style.display = 'none';
 }

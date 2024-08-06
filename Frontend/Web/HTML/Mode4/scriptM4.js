@@ -16,28 +16,9 @@ async function loadJSONData() {
     console.log(m1Org);
 
     m1Copy = structuredClone(m1Org);
-    // hearts();
-    // listVorbereiten();
+    hearts();
+    listVorbereiten();
 
-    //alt Skript 
-    // x = JSON.parse(x);
-    // fetch(`http://localhost:3000/api/Json`)
-    //     .then(response => {
-    //         if (!response.ok) {
-    //             throw new Error('Fehler beim Laden der JSON-Daten');
-    //         }
-    //         return response.json();
-    //     })
-    //     .then(data => {
-    //         console.log(data);
-    //         m1Org = data; 
-    //         m1Copy = structuredClone(m1Org);
-    //         hearts();
-    //         listVorbereiten();
-    //     })
-    //     .catch(error => {
-    //         console.error('Fehler beim Laden der JSON-Daten:', error);
-    //     });
 }
 
 
@@ -46,40 +27,54 @@ function listVorbereiten() {
     initializeExercise(m1Org[counter]);
 }
 
-function findeVerb(objekt) {
+function findeWord(objekt) {
     randomIndex = [], removedWords = [];
-    objekt.D = objekt.D.replace(/\u00AD/g, '');
-    example = objekt.Deutsch.replace(/ß/g, "ss");
+    example = objekt.Deutsch.replace(',', " ,");
     example = example.toLowerCase();
-    example = example.replace(',', " ,");
     words = example.split(" ");
-    let len = objekt.Verbs.length;
     
-    if (len == 0){
-        let makeVerb;
-        do {
-            makeVerb = Math.floor(Math.random() * words.length);
-        } while (words[makeVerb].length < 4);
-            objekt.Verbs.push(words[makeVerb]);
-    } else {
-        for (let i = 0; i < len; i++) {
-            let element = objekt.Verbs[i];
-            objekt.Verbs[i] = element.replace(/ß/g, "ss");
-        }
-    }   
+
+
+    // if (objekt.Type === "اسم"){
+    //     let makeVerb;
+    //     do {
+    //         makeVerb = Math.floor(Math.random() * words.length);
+    //     } while (words[makeVerb].length < 4);
+    //         objekt.Verbs.push(words[makeVerb]);
+    // } else {
+    //     for (let i = 0; i < len; i++) {
+    //         let element = objekt.Verbs[i];
+    //         objekt.Verbs[i] = element.replace(/ß/g, "ss");
+    //     }
+    // }   
 }
 
 
-function createSpan(words, verbs) {
+
+function createSpan(words, objekt) {
+    const typ = objekt.Type;
+    const nomen = objekt.Nomen;
+
+    const regex = new RegExp(nomen, 'i'); // 'i' für case-insensitive Suche
+
     for (let i = 0; i < words.length; i++) {
 
-        if (verbs.includes(words[i])) {
+        if (regex.test(words[i])) {
             randomIndex.push([i]);
-            removedWords.push(words[i]);
+
+            if (typ !== "اسم") {
+                removedWords.push(words[i]);
+            } else {
+                
+                const capitalizedNomen = words[i].charAt(0).toUpperCase() + words[i].slice(1);
+                removedWords.push(capitalizedNomen);
+            }
+
             words[i] = '<span class="blank">____</span>';
         }
     }
 }
+
 
 function createElements(objekt) {
     const optionsContainer = document.getElementById("options");
@@ -95,28 +90,33 @@ function createElements(objekt) {
 
     while (options.length < 5) {
         const randindex = Math.floor(Math.random() * m1Org.length);
-        const randomOption = m1Org[randindex].Verbs[0];
+        const randomOption = m1Org[randindex].Nomen;
 
-        if (randomOption !== undefined && randomOption !== '' && randomOption !== objekt.Verbs[objekt.Verbs.length - 1]){
-            const lenRandom = randomOption.split(" ");
-
-            if (!options.includes(randomOption) && lenRandom.length < 2) {
+        if (randomOption !== undefined && randomOption !== '' && randomOption !== objekt.Nomen){
+            // const lenRandom = randomOption.split(" ");
+            
+            if (objekt.Type !== "اسم") {
                 options.push(randomOption);
+            } else {
+                options.push(randomOption.charAt(0).toUpperCase() + randomOption.slice(1));
             }
+            // if (!options.includes(randomOption) && lenRandom.length < 2) {
+            //     options.push(randomOption);
+            // }
         }
 
         // console.log(m1Org[randomindex].Verbs);
     }
 
-    let bAntwort = `${objekt.Verbs[1]}${objekt.Verbs[0]}`;
-    bAntwort = bAntwort.replace(/null|undefined/g, '');
-    bAntwort = bAntwort.replace(/ß/g, "ss");
-    options.splice((options.length + 1) * Math.random() | 0, 0, bAntwort);
+    // let bAntwort = `${objekt.Nomen}`;
+    // bAntwort = bAntwort.replace(/null|undefined/g, '');
+    // bAntwort = bAntwort.replace(/ß/g, "ss");
+    options.splice((options.length + 1) * Math.random() | 0, 0, removedWords[0]);
     options.forEach((option, index) => {
         const button = document.createElement("button");
         button.textContent = option;
         button.className = "option-button";
-        button.onclick = () => checkAnswer(option, bAntwort, index, objekt);
+        button.onclick = () => checkAnswer(option, removedWords[0], index, objekt);
         optionsContainer.appendChild(button);
     });
 }
@@ -135,8 +135,8 @@ function deleteOptions(optionsContainer) {
 
 function initializeExercise(objekt) {
 
-    findeVerb(objekt);
-    createSpan(words, objekt.Verbs);
+    findeWord(objekt);
+    createSpan(words, objekt);
     createElements(objekt);
     m1Copy.splice(counter,1);
 
@@ -156,7 +156,7 @@ function checkAnswer(selectedWord, removedWord , index, objekt) {
         document.getElementById("sentence").innerHTML = example;
 
         for (let i = 0; i < randomIndex.length; i++) {
-            words[randomIndex[i]] = `<u>${objekt.Verbs[i]}</u>`;
+            words[randomIndex[i]] = `<u>${removedWord}</u>`;
         }
 
         const sentenceHTML = words.join(" ");
@@ -167,8 +167,14 @@ function checkAnswer(selectedWord, removedWord , index, objekt) {
 
         answerStatus = 'Richtig';
         
-        document.getElementById("wordsBedeutung").innerHTML = objekt.P;
-        document.getElementById("verb").innerHTML = objekt.D;
+        document.getElementById("wordsBedeutung").innerHTML = objekt.PNomen;
+
+        if (objekt.Type !== "اسم") {
+            document.getElementById("verb").innerHTML = objekt.Nomen;
+        } else {
+            document.getElementById("verb").innerHTML = objekt.Nomen.charAt(0).toUpperCase() + objekt.Nomen.slice(1);
+        }
+
         
     } else {
         feedback.textContent = "Falsch, versuch es noch einmal.";
@@ -185,11 +191,21 @@ function checkAnswer(selectedWord, removedWord , index, objekt) {
     if (!indexExists) {
         history.push({index: counter, antwort: answerStatus});
         answerStatus === 'Richtig' ? punkt += 10 : null;
+        if (punkt % 150 === 0){
+            addHearts();
+        }
         info.textContent = `Deine Punkte is : ${punkt}`;
     }
 
     
 }
+
+document.addEventListener('keydown', function(event) {
+    
+    if (event.key === 'ArrowRight') {
+        navButton('ArrowRight');
+    }
+});
             
 function navButton(button){
     if (button === 'prev') {
@@ -255,6 +271,22 @@ function hearts() {
         img.src = `/${imageBasePath}`; 
         img.alt = `Bild ${i + 1}`; 
         container.appendChild(img); 
+    }
+}
+
+function addHearts() {
+    const heartsContainer = document.getElementById('heartsContainer');
+    let images = heartsContainer.getElementsByTagName('img');
+
+    for (let i = 0; i <= images.length -1; i++) {
+            
+        if (images[i].src == "http://localhost:3000/heartLost.png") {
+            
+            images[i].src = "http://localhost:3000/heart.png"
+            console.log('GHALBBBB', images[i].src);
+            break;
+        }
+
     }
 }
 

@@ -10,8 +10,8 @@ const container = document.getElementById('heartsContainer');
 const feedback = document.getElementById("feedback");
 const info = document.getElementById("info");
 function loadJSONData() {
-    let data =  sessionStorage.getItem('data');
     // sessionStorage.clear();
+    let data =   sessionStorage.getItem('data');
     m1Org = JSON.parse(data);
     m1Copy = structuredClone(m1Org);
     console.log(m1Org);
@@ -151,12 +151,23 @@ function checkAnswer(selectedWord, removedWord , index, objekt) {
     if (!indexExists) {
         history.push({index: counter, antwort: answerStatus});
         answerStatus === 'Richtig' ? punkt += 10 : null;
+        if (punkt % 150 === 0){
+            addHearts();
+        }
         info.textContent = `Deine Punkte is : ${punkt}`;
     }
 
     
 }
-            
+     
+
+document.addEventListener('keydown', function(event) {
+    
+    if (event.key === 'ArrowRight') {
+        navButton('ArrowRight');
+    }
+});
+
 function navButton(button){
     if (button === 'prev') {
         // feedback.textContent = '';
@@ -221,6 +232,22 @@ function hearts() {
         img.src = `/${imageBasePath}`; 
         img.alt = `Bild ${i + 1}`; 
         container.appendChild(img); 
+    }
+}
+
+function addHearts() {
+    const heartsContainer = document.getElementById('heartsContainer');
+    let images = heartsContainer.getElementsByTagName('img');
+
+    for (let i = 0; i <= images.length -1; i++) {
+            
+        if (images[i].src == "http://localhost:3000/heartLost.png") {
+            
+            images[i].src = "http://localhost:3000/heart.png"
+            console.log('GHALBBBB', images[i].src);
+            break;
+        }
+
     }
 }
 
@@ -289,9 +316,9 @@ function closePopup() {
     document.getElementById('popupContainer').style.display = 'none';
 }
 
-history.pushState(null, null, location.href);
-    window.onpopstate = function () {
-        history.go(1);
-    };
+// history.pushState(null, null, location.href);
+//     window.onpopstate = function () {
+//         history.go(1);
+//     };
 
 loadJSONData();

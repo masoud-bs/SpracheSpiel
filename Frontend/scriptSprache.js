@@ -31,7 +31,7 @@ async function findeKonjugiertesVerb(satz, verb) {
     
     return ergebnis;
   }
-
+//dsfghdkfjb
 async function addList(orgVerb, prefixVerb) {
     let list = [];
     let doc = nlp(orgVerb);

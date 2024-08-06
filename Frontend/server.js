@@ -20,7 +20,7 @@ app.use(express.static(path.join(__dirname, 'Web', 'HTML', 'Data')));
 
 let server; // Die Variable server außerhalb der Callback-Funktion definieren
 
-
+//testfdgdfrgdfxgfgfd
 app.get('/api/data', async (req, res) => {
     console.log(req.query);
 
@@ -35,6 +35,7 @@ app.get('/api/data', async (req, res) => {
     }
 });
 
+console.log('ZEsz')
 
 app.get('/api/setScore', async (req, res) => {
     try {

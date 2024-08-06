@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <title>Sprachlernspiel</title>
+    <!-- <link rel="stylesheet" href="../CSS/IndexCSS.css"> -->
+    <link rel="stylesheet" type="text/css" href="./Index.css">
+    
+</head>
+<body onload="onLoad()">
+    
+    <div id="loadingSpinner">
+        <div class="spinner"></div>
+    </div>
+    <div id="bestScore">
+        <h1 id="score"></h1>
+    </div>
+
+    <div id="nameContainer" style="display: none;">
+        <h1>Willkommen zur Spielsprache</h1>
+        <!-- <input type="text" id="username" class="input-field" placeholder="Geben Sie Ihren Namen ein"> -->
+        <input type="text" id="username" class="input-field">
+        <button class="submit-button" onclick="submitName()">Bestätigen</button>
+    </div>
+    <div id="levelContainer">
+
+        <div class="user-circle" id="userCircle">
+            <div class="circle-content">
+                <span>⛔</span> <!-- Symbol für den Benutzerkreis -->
+            </div>
+            <div class="dropdown-menu" id="dropdownMenu">
+                <ul>
+                    <li><a href="#" id="editAccount">Account bearbeiten</a></li>
+                    <li><a href="#" id="signOut">Sign out</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <h1>Wählen Sie Ihr Niveau</h1>
+        <div class="grid-container">
+            <div class="grid-item level-a1" onclick="selectLevel('A1')">A1</div>
+            <div class="grid-item level-b1" onclick="selectLevel('B1')">B1</div>
+            <div class="grid-item level-c1" onclick="selectLevel('C1')">C1</div>
+            <div class="grid-item level-a2" onclick="selectLevel('A2')">A2</div>
+            <div class="grid-item level-b2" onclick="selectLevel('B2')">B2</div>
+            <div class="grid-item level-mixed" onclick="selectLevel('Gemischt')">Mixed</div>
+        </div>
+    </div>
+
+    <div id="gameContainer">  
+        <h1 id="GameNivaue"></h1>
+        <h1>Wählen Sie Ihr Mode</h1>
+        <div class="grid-container">
+            <div class="grid-item level-a1" onclick="selectMode('ExamplesVerb')">Examples Verb</div>
+            <div class="grid-item level-a2" onclick="selectMode('ExamplesNomen')">Examples Nomen</div>
+            <div class="grid-item level-b1" onclick="selectMode('SynonymOposit')">Synonym & Oposit</div>
+            <div class="grid-item level-c1" onclick="selectMode('Heoren')">Hören</div>
+        </div>
+    </div>
+
+    <!-- <div id="limitContainer">
+        <h1>Runde ?</h1>
+        <input type="text" id="runde" class="input-field" placeholder="Runde">
+        <button class="submit-button" onclick="submitRound()">Bestätigen</button>
+    </div> -->
+
+</body>
+<script src="./Index.js"></script> 
+<script>
+    // var test;
+    // function name() {
+    //     fetch('http://localhost:3000/api/data')
+    //     .then(response => response.json())
+    //     .then(data => {
+    //         test = JSON.stringify(data);
+    //         console.log('test', test);
+    //     });
+    // }
+    
+</script>
+
+</html>
+
+<!-- var test = [{Deutsch: "Er kann gute Kuchen backen.", Persisch: "او کیک‌های خوبی می‌پزد"}]; -->

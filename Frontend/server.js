@@ -9,7 +9,7 @@ const infosPfad = path.join(__dirname, 'Web', 'HTML', 'Data', 'infos.json');
 // const { fetchRandomDataWithAllExamples, setScore } = require('./databaseHandler.js');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 app.use(express.static(path.join(__dirname, 'Web', 'HTML', 'Index')));
 app.use(express.static(path.join(__dirname, 'Web', 'HTML', 'Icons')));
 app.use(express.static(path.join(__dirname, 'Web', 'HTML', 'Mode1')));

@@ -1,8 +1,8 @@
 {
   "dependencies": {
+    "cors": "^2.8.5",
     "de-compromise": "^0.0.10",
     "express": "^4.19.2",
-    "cors": "^2.8.5",
     "spacy": "^0.0.4",
     "sqlite3": "^5.1.7",
     "uniq": "^1.0.1",

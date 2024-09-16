@@ -1,6 +1,7 @@
 const fs = require('fs');
 const express = require('express');
 const path = require('path');
+const cors = require('cors'); 
 const fetchRandomData = require('./databaseHandler.js');
 // const setScore = require('./dataImporter.js');
 const { setScore, getScore } = require('./dataImporter.js');

@@ -325,9 +325,9 @@ function addHearts() {
 
     for (let i = 0; i <= images.length -1; i++) {
             
-        if (images[i].src == "http://localhost:3000/heartLost.png") {
+        if (images[i].src == "https://deutschkenntnis.onrender.com/heartLost.png") {
             
-            images[i].src = "http://localhost:3000/heart.png"
+            images[i].src = "https://deutschkenntnis.onrender.com/heart.png"
             console.log('GHALBBBB', images[i].src);
             break;
         }
@@ -336,17 +336,17 @@ function addHearts() {
 }
 
 function heartsRemove() {
-    const imageBasePath = 'http://localhost:3000/heartLost.png';
+    const imageBasePath = 'https://deutschkenntnis.onrender.com/heartLost.png';
     const images = container.getElementsByTagName('img'); 
     
     if (images.length > 0) {
 
         for (let i = images.length - 1; i >= 0; i--) {
             
-            if (images[i].src == "http://localhost:3000/heart.png") {
+            if (images[i].src == "https://deutschkenntnis.onrender.com/heart.png") {
                 
                 lost++;
-                images[i].src = "http://localhost:3000/heartLost.png";
+                images[i].src = "https://deutschkenntnis.onrender.com/heartLost.png";
 
                 if (lost === 5) {
                     
@@ -377,7 +377,7 @@ function menu() {
     benuzerInfos.punkte = punkt;
     localStorage.setItem("spielDaten", JSON.stringify(benuzerInfos));;
     // alert(benuzerInfos.name);
-    fetch(`http://localhost:3000/api/setScore?name=${benuzerInfos.name}&punkte=${benuzerInfos.punkte}&niveau=${benuzerInfos.niveau}&modus=${benuzerInfos.modus}`);
+    fetch(`https://deutschkenntnis.onrender.com/api/setScore?name=${benuzerInfos.name}&punkte=${benuzerInfos.punkte}&niveau=${benuzerInfos.niveau}&modus=${benuzerInfos.modus}`);
 
     window.location.replace("./Index.html");
 

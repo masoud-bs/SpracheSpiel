@@ -19,7 +19,7 @@ app.use(express.static(path.join(__dirname, 'Web', 'HTML', 'Mode4')));
 app.use(express.static(path.join(__dirname, 'Web', 'HTML', 'Data')));
 
 app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, 'Web', 'HTML', 'Index', 'index.html'));
+    res.sendFile(path.join(__dirname, 'Web', 'HTML', 'Index', 'Index.html'));
 });
 
 let server; // Die Variable server außerhalb der Callback-Funktion definieren

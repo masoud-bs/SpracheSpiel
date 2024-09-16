@@ -8,8 +8,11 @@ const jsonPfad = path.join(__dirname, 'Web', 'HTML', 'Data', 'data.json');
 const infosPfad = path.join(__dirname, 'Web', 'HTML', 'Data', 'infos.json');
 // const { fetchRandomDataWithAllExamples, setScore } = require('./databaseHandler.js');
 
-const app = express();
 const PORT = process.env.PORT || 3000;
+const app = express();
+
+app.use(cors());
+
 app.use(express.static(path.join(__dirname, 'Web', 'HTML', 'Index')));
 app.use(express.static(path.join(__dirname, 'Web', 'HTML', 'Icons')));
 app.use(express.static(path.join(__dirname, 'Web', 'HTML', 'Mode1')));

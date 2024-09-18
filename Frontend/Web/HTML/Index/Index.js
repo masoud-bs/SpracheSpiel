@@ -15,7 +15,8 @@ function onLoad() {
         let benuzer = jdata.name;
         username = benuzer;
         // alert('Willkommen, ' + benuzer + '!');
-        fetch(`https://deutschkenntnis.onrender.com/api/getScore?name=${benuzer}`);
+        // fetch(`https://deutschkenntnis.onrender.com/api/getScore?name=${benuzer}`);
+        fetch(`http://localhost:3000/api/getScore?name=${benuzer}`);
         
         document.getElementById('nameContainer').style.display = 'none';
         document.getElementById('Container').style.display = 'block';
@@ -52,7 +53,8 @@ async function submitName() {
         // alert('Willkommen, ' + username + '!');
         // fetch(`http://localhost:3000/api/getScore?name=${username}`);
         
-        fetch(`https://deutschkenntnis.onrender.com/api/getScore?name=${username}`)
+        fetch(`http://localhost:3000/api/getScore?name=${username}`)
+        // fetch(`https://deutschkenntnis.onrender.com/api/getScore?name=${username}`)
         .then(response => response.json())
         .then(scoreResult => {
             console.log(scoreResult);
@@ -76,7 +78,8 @@ async function submitName() {
 
 function SignOut() {
     // window.location.replace(`http://127.0.0.1:5500/Frontend/Web/HTML/Index/Indexnew.html`);
-    window.location.replace(`https://deutschkenntnis.onrender.com`);
+    window.location.replace(`http://localhost:3000`);
+    // window.location.replace(`https://deutschkenntnis.onrender.com`);
 }
 
 document.addEventListener('DOMContentLoaded', (event) => {
@@ -141,7 +144,8 @@ async function submitRound(runde) {
             // document.getElementById('loadingSpinner').style.display = 'block';
 
             // Abrufen der Daten vom Server
-            const response = await fetch(`https://deutschkenntnis.onrender.com/api/data?game=${game}&niveau=${niv}&limit=${runde * 4}`);
+            const response = await fetch(`http://localhost:3000/api/data?game=${game}&niveau=${niv}&limit=${runde * 4}`);
+            // const response = await fetch(`https://deutschkenntnis.onrender.com/api/data?game=${game}&niveau=${niv}&limit=${runde * 4}`);
             if (!response.ok) {
                 throw new Error('Fehler beim Laden der JSON-Daten');
             }

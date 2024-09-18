@@ -121,4 +121,5 @@ app.get('/api/Json', async (req, res) => {
 
 server = app.listen(PORT, () => { // Die Variable server in der Callback-Funktion von app.listen zuweisen
     console.log(`Server läuft unter https://deutschkenntnis.onrender.com/:${PORT}`);
+    console.log(`Server läuft unter http://localhost:3000`);
 });

@@ -11,13 +11,35 @@
 </head>
 <body >
     
-    <div id="nameContainer" style="display: none;">
+    <!-- Alt Signin -->
+    <!-- <div id="nameContainer" style="display: none;">
         <h1 id="welcome">Willkommen zur Spielsprache</h1>
-        <!-- <h2>Ihre Benutzer Name </h2> -->
-        <!-- <input type="text" id="username" class="input-field" placeholder="Geben Sie Ihren Namen ein"> -->
         <input type="text" id="username" class="input-field">
         <button class="submit-button" onclick="submitName()">Bestätigen</button>
+    </div> -->
+
+    <!-- Neue Signin -->
+    <div id="nameContainer" style="display: none;">
+        <h1 id="welcome">Willkommen zur Spielsprache</h1>
+        <section class="nameContainer">
+            <h1><strong style="color: chocolate;">Anmeldung</strong></h1> 
+            <form style="display: flex; flex-direction: column;">
+                <label for="username" class="visually-hidden">Benutzername</label>
+                <input type="text" id="username" class="input-field" placeholder="Benutzername" bind:value={username} required>
+        
+                <label for="password" class="visually-hidden">Kennwort</label>
+                <input type="password" id="password" class="input-field" placeholder="Kennwort" bind:value={password} required>
+        
+                <button type="submit" class="signin-button" on:click={SignIn}>Anmelden</button>
+            </form>
+            <div class="row">
+                <h2>Noch kein Konto?  </h2>    <a href="/signup">Konto erstellen</a>
+            </div>
+        </section>
+        <!-- <input type="text" id="username" class="input-field">
+        <button class="submit-button" onclick="submitName()">Bestätigen</button> -->
     </div>
+
 
     <div id="Container">
         

@@ -19,26 +19,25 @@
     </div> -->
 
     <!-- Neue Signin -->
-    <div id="nameContainer" style="display: none;">
-        <h1 id="welcome">Willkommen zur Spielsprache</h1>
+    <div id="nameContainer">
+        <h1 id="welcomeMessage">Willkommen zur Spielsprache</h1>
         <section class="nameContainer">
             <h1><strong style="color: chocolate;">Anmeldung</strong></h1> 
-            <form style="display: flex; flex-direction: column;">
+            <form id="loginForm" style="display: flex; flex-direction: column;">
                 <label for="username" class="visually-hidden">Benutzername</label>
-                <input type="text" id="username" class="input-field" placeholder="Benutzername" bind:value={username} required>
+                <input type="text" id="username" class="input-field" placeholder="Benutzername" required>
         
                 <label for="password" class="visually-hidden">Kennwort</label>
-                <input type="password" id="password" class="input-field" placeholder="Kennwort" bind:value={password} required>
+                <input type="password" id="password" class="input-field" placeholder="Kennwort" required>
         
-                <button type="submit" class="signin-button" on:click={SignIn}>Anmelden</button>
+                <button type="submit" class="signin-button">Anmelden</button>
             </form>
             <div class="row">
-                <h2>Noch kein Konto?  </h2>    <a href="/signup">Konto erstellen</a>
+                <h2>Noch kein Konto? </h2> <a href="/signup">Konto erstellen</a>
             </div>
         </section>
-        <!-- <input type="text" id="username" class="input-field">
-        <button class="submit-button" onclick="submitName()">Bestätigen</button> -->
     </div>
+    
 
 
     <div id="Container">
@@ -94,7 +93,7 @@
                     </div>
                     <div class="box-item">
                         <div class="flip-box">
-                            <div class="flip-box-front text-center" style="background-image: url('./C1\ .webp');">
+                            <div class="flip-box-front text-center" style="background-image: url('./C1.webp');">
                             <div class="inner color-white">
                                 <h3 class="flip-box-header">C1</h3>
                                 <p></p>
@@ -177,13 +176,13 @@
                 
                 <section class="hero-section">
                     <div class="card-grid">
-                      <a class="card" href="#" onclick="selectMode('ExamplesVerb')">
-                        <div class="card__background" style="background-image: url('./Verb.png')"></div>
-                        <div class="card__content">
-                          <p class="card__category">Wortschatz</p>
-                          <h3 class="card__heading">verbessert deine Verben</h3>
-                        </div>
-                      </a>
+                        <a class="card" href="#" onclick="selectMode('ExamplesVerb')">
+                          <div class="card__background" style="background-image: url('./Verb.png')"></div>
+                          <div class="card__content">
+                            <p class="card__category">Wortschatz</p>
+                            <h3 class="card__heading">verbessert deine Verben</h3>
+                          </div>
+                        </a>
                       <a class="card" href="#" onclick="selectMode('ExamplesNomen')">
                         <div class="card__background" style="background-image: url('./Wortschatz.png')"></div>
                         <div class="card__content">

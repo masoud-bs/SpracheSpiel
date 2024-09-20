@@ -2,7 +2,7 @@
 let niv;
 let game;
 let myList;
-let username;
+let username, kenn;
 let benuzerInfos = JSON.parse(localStorage.getItem("spielDaten")); if (benuzerInfos) { document.getElementById('username').placeholder = benuzerInfos.name; }
 
 
@@ -10,22 +10,23 @@ function onLoad() {
 
     if (localStorage.getItem('spielDaten')) {
 
-        let data =  localStorage.getItem('spielDaten');
-        let jdata = JSON.parse(data);
-        let benuzer = jdata.name;
-        username = benuzer;
-        // alert('Willkommen, ' + benuzer + '!');
-        // fetch(`https://deutschkenntnis.onrender.com/api/getScore?name=${benuzer}`);
-        fetch(`http://localhost:3000/api/getScore?name=${benuzer}`);
+        // let data =  localStorage.getItem('spielDaten');
+        // let jdata = JSON.parse(data);
+        // let benuzer = jdata.name;
+        // username = benuzer;
+        // // alert('Willkommen, ' + benuzer + '!');
+        // // fetch(`https://deutschkenntnis.onrender.com/api/getScore?name=${benuzer}`);
+        // fetch(`http://localhost:3000/api/getScore?name=${benuzer}`);
         
         document.getElementById('nameContainer').style.display = 'none';
         document.getElementById('Container').style.display = 'block';
 
     } else {
-        console.log('Error');
         document.getElementById('nameContainer').style.display = 'block';
         document.getElementById('Container').style.display = 'none';
     }
+
+    // 
     // // // benuzerInfos = JSON.parse(localStorage.getItem("spielDaten"));
     // // if (!benuzerInfos.name) {
     // //     document.getElementById('nameContainer').style.display = 'block';
@@ -45,36 +46,54 @@ document.addEventListener('DOMContentLoaded', (event) => {
     // selectMode();
 });
 
+
+document.getElementById('loginForm').addEventListener('submit', function(event) {
+    event.preventDefault(); // Verhindert das Neuladen der Seite
+    submitName(); // Ruft deine Logik zum Übermitteln der Anmeldedaten auf
+});
+
+
 async function submitName() {
+    const benutzerName = document.getElementById('username').value;
+    const kenn = document.getElementById('password').value;
+    const username = benutzerName.toLowerCase();
 
-    benutzerName = document.getElementById('username').value;
-    username = benutzerName.toLowerCase();
-    if (username) {
-        // alert('Willkommen, ' + username + '!');
-        // fetch(`http://localhost:3000/api/getScore?name=${username}`);
-        
-        fetch(`http://localhost:3000/api/getScore?name=${username}`)
-        // fetch(`https://deutschkenntnis.onrender.com/api/getScore?name=${username}`)
-        .then(response => response.json())
-        .then(scoreResult => {
-            console.log(scoreResult);
-            for (let i = 0; i < scoreResult.length; i++) {
-                const element = scoreResult[i];
-                let niveau = element.niveau;
-                document.getElementById('bs'+niveau).innerHTML = element.punkte;
-            }
-            
-        })
-        .catch(error => {
-            console.log(error);
-        });
-        
+    if (username && kenn) {
+        fetch(`http://localhost:3000/api/getUsers?name=${username}&pass=${kenn}`)
+            .then(response => {
+                return response.json();
+            })
+            .then(userInfo => {
 
-        document.getElementById('benutzername').innerText = username;
-        document.getElementById('nameContainer').style.display = 'none';
-        document.getElementById('Container').style.display = 'block';
-    } 
+                if (userInfo && userInfo.user) {
+                    
+                    const scores = userInfo.scores[0];  
+                    console.log(scores)
+
+                    document.getElementById('nameContainer').style.display = 'none';
+                    document.getElementById('Container').style.display = 'block';
+
+                    for (let niveau in scores) {
+                        if (niveau !== 'benutzerId') {  
+                            let punkte = scores[niveau];
+                            document.getElementById('bs' + niveau.toLowerCase()).innerHTML = punkte !== null ? punkte : '0';  // Falls null, setze 0
+                        }
+                    }
+
+                    
+                }
+                else {
+                    document.getElementById('welcomeMessage').innerText = 'Benutzer oder Password ist falsch.!';
+                    document.getElementById('welcomeMessage').style.color = 'red';
+                }
+
+            })
+            .catch(error => {
+                document.getElementById('welcomeMessage').innerText = 'Ein Fehler ist aufgetreten.';
+            });
+    }
 }
+
 
 function SignOut() {
     // window.location.replace(`http://127.0.0.1:5500/Frontend/Web/HTML/Index/Indexnew.html`);

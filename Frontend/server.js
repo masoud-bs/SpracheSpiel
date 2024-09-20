@@ -4,7 +4,7 @@ const path = require('path');
 const cors = require('cors'); 
 const fetchRandomData = require('./databaseHandler.js');
 // const setScore = require('./dataImporter.js');
-const { setScore, getScore } = require('./dataImporter.js');
+const { setScore, getScore, getUser } = require('./dataImporter.js');
 const jsonPfad = path.join(__dirname, 'Web', 'HTML', 'Data', 'data.json');
 const infosPfad = path.join(__dirname, 'Web', 'HTML', 'Data', 'infos.json');
 // const { fetchRandomDataWithAllExamples, setScore } = require('./databaseHandler.js');
@@ -30,8 +30,6 @@ let server; // Die Variable server außerhalb der Callback-Funktion definieren
 
 //testfdgdfrgdfxgfgfd
 app.get('/api/data', async (req, res) => {
-    console.log(req.query);
-
     try {
         // Abrufen der Daten
         const wordList = await fetchRandomData(req.query.niveau, req.query.limit, req.query.game);
@@ -43,7 +41,6 @@ app.get('/api/data', async (req, res) => {
     }
 });
 
-console.log('ZEsz')
 
 app.get('/api/setScore', async (req, res) => {
     try {
@@ -67,15 +64,38 @@ app.get('/api/setScore', async (req, res) => {
 });
 
 
+app.get('/api/getUsers', async (req, res) => {
+    try {
+        const name = req.query.name;
+        const pass = req.query.pass;
+
+        if (!name || !pass) {
+            res.status(400).json({ error: 'Parameter "name" und "pass" sind erforderlich.' });
+        }
+
+        const userInfo = await getUser(name, pass);
+
+        res.json(userInfo);
+
+    } catch (error) {
+        console.error('Fehler beim Abrufen des Benutzers:', error.message);
+        res.status(500).json({ error: 'Interner Serverfehler.' });
+    }
+});
+
+
 app.get('/api/getScore', async (req, res) => {
     try {
-        const { name } = req.query; // Name aus dem Anfrage-Query extrahieren
+
+        // const wordList = await fetchRandomData(req.query.niveau, req.query.limit, req.query.game);
+        const { name } = req.query.name; // Name aus dem Anfrage-Query extrahieren
+
         if (!name) {
             return res.status(400).json({ error: 'Parameter "name" ist erforderlich.' });
         }
         // Score aus der Datenbank abrufen
         const score = await getScore(name);
-        console.log('score', score);
+        
         const jsonString = JSON.stringify(score);
 
         fs.unlink(infosPfad, (err) => {

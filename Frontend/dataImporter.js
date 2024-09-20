@@ -1,6 +1,8 @@
 const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
-const dbPath = path.join(__dirname,'../', 'Backend', 'DataBases', 'Scoreboard.db');
+const dbPath = path.join(__dirname,'../', 'Backend', 'DataBases', 'Users.db');
+const dbPathUsers = path.join(__dirname,'../', 'Backend', 'DataBases', 'Users.db');
+
 let db = new sqlite3.Database(dbPath, (err) => {
     if (err) {
         console.error(err.message);
@@ -9,6 +11,13 @@ let db = new sqlite3.Database(dbPath, (err) => {
     }
 });
 
+let dbUsers = new sqlite3.Database(dbPathUsers, (err) => {
+    if (err) {
+        console.error(err.message);
+    } else {
+        console.log('Verbindung zur SQLite-Datenbank USers hergestellt.');
+    }
+});
 async function setScore(entry) {
     let { name, punkte, niveau, modus } = entry;
     console.log('Parameter der setScore-Funktion:', entry);
@@ -48,20 +57,43 @@ async function setScore(entry) {
     });
 }
 
-async function getScore(name) {
+async function getScore(user) {
     return new Promise((resolve, reject) => {
-        db.all(`SELECT * FROM Scoreboard WHERE name = ?`, [name], (err, rows) => {
+        dbUsers.all(`SELECT * FROM scoreboard WHERE benutzerId = ?`, user.id, (err, rows) => {
             if (err) {
                 reject(err);
             } else {
-                resolve(rows);
+                resolve({ user: user, scores: rows });
             }
         });
     });
 }
 
+
+async function getUser(name, id) {
+    return new Promise((resolve, reject) => {
+        dbUsers.all(`SELECT * FROM login WHERE username = ? AND password = ?`, [name, id], async (err, rows) => {
+            if (err) {
+                reject(err);  // Fehlerbehandlung
+            } else {
+                if (rows.length > 0) {
+                    try {
+                        const userDataWithScores = await getScore(rows[0]);
+                        resolve(userDataWithScores);  
+                    } catch (error) {
+                        reject(error);  
+                    }
+                } else {
+                    resolve([]);  
+                }
+            }
+        });
+    });
+}
+
+
 module.exports = {
     setScore,
-    getScore
+    getUser
 };
 // module.exports = setScore;

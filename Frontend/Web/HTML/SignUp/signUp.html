@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprachlernspiel</title>
+    <link rel="stylesheet" type="text/css" href="./signUp.css">
+</head>
+<body>
+
+    <div id="card">
+        <section class="nameContainer"></section>
+            <h1><strong style="color: chocolate;">Kontoerstellung</strong></h1> 
+            <form id="signupForm" style="display: flex; flex-direction: column;">
+                <label for="username" class="visually-hidden">Benutzername</label>
+                <input type="text" id="username" class="input-field" placeholder="Benutzername"  required>
+
+                <label for="password" class="visually-hidden">Kennwort</label>
+                <input type="password" id="password" class="input-field" placeholder="Kennwort"  required>
+
+                <label for="re-password" class="visually-hidden">Kennwort bestätigen</label>
+                <input type="password" id="re-password" class="input-field" placeholder="Kennwort bestätigen"  required>
+
+                <button type="button" class="signup-button" onclick="signUpCheck(event)">Konto erstellen</button>
+
+
+
+
+                <h3 id="antwort"></h3>
+            </form>
+            <div class="row">
+                <h3>Zurück zur  </h3> <a href="/"> Anmeldungseite</a>
+            </div>
+        </section>
+    </div>
+</body>
+
+<script src="./signUp.js"></script> 

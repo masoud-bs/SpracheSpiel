@@ -9,146 +9,133 @@
     <link rel="stylesheet" type="text/css" href="./Index.css">
     
 </head>
+
 <body >
-    
-    <!-- Alt Signin -->
-    <!-- <div id="nameContainer" style="display: none;">
-        <h1 id="welcome">Willkommen zur Spielsprache</h1>
-        <input type="text" id="username" class="input-field">
-        <button class="submit-button" onclick="submitName()">Bestätigen</button>
-    </div> -->
 
-    <!-- Neue Signin -->
-    <div id="nameContainer">
-        <h1 id="welcomeMessage">Willkommen zur Spielsprache</h1>
-        <section class="nameContainer">
-            <h1><strong style="color: chocolate;">Anmeldung</strong></h1> 
-            <form id="loginForm" style="display: flex; flex-direction: column;">
-                <label for="username" class="visually-hidden">Benutzername</label>
-                <input type="text" id="username" class="input-field" placeholder="Benutzername" required>
-        
-                <label for="password" class="visually-hidden">Kennwort</label>
-                <input type="password" id="password" class="input-field" placeholder="Kennwort" required>
-        
-                <button type="submit" class="signin-button">Anmelden</button>
-            </form>
-            <div class="row">
-                <h2>Noch kein Konto? </h2> <a href="/signup">Konto erstellen</a>
-            </div>
-        </section>
+    <div id="mainHead" style="display: none;">
+        <!-- <h4 id="GameNivaue" style="margin: auto;">Niveau : A2</h4> -->
+        <h1 id="benutzername" style="margin-right: 10px; color: #fff important;  text-shadow: none important;"></h1>
+        <img id="ImageSignOut" src="./signout.png" onclick="SignOut()" alt="Logout">
     </div>
-    
 
 
-    <div id="Container">
+    <div id="mainCard">
         
-        <div class="user-circle" id="userCircle" >
+        <!-- SignIn Page -->
+        <div id="nameContainer" style="display: block;">
+            <h2 id="welcomeMessage"><strong>Willkommen zur Spielsprache</strong></h2>
+            <section class="nameContainer">
+                <h1><strong style="color: chocolate;">Anmeldung</strong></h1> 
+                <form id="loginForm" style="display: flex; flex-direction: column;">
+                    <label for="username" class="visually-hidden">Benutzername</label>
+                    <input type="text" id="username" class="input-field" placeholder="Benutzername" required>
             
-            <div class="circle-content">
-                <h4 id="GameNivaue" style="margin: auto;">Niveau : A2</h4>
-                <h1 id="benutzername" style="margin-right: 10px; color: #fff important;  text-shadow: none important;"></h1>
-                <img id="ImageSignOut" src="./signout.png" onclick="SignOut()"></img> 
-            </div>
+                    <label for="password" class="visually-hidden">Kennwort</label>
+                    <input type="password" id="password" class="input-field" placeholder="Kennwort" required>
+            
+                    <button type="submit" class="signin-button">Anmelden</button>
+                </form>
+                <div class="row">
+                    <h2>Noch kein Konto? </h2> <a href="/signup" style="margin: 5px;">Konto erstellen</a>
+                </div>
+            </section>
         </div>
 
-                
-        <div class="box-container">
-
-            <div id="levelContainer">
-                <div class="row" style="margin-top: 20px;">
-                    <div class="box-item">
+        <!-- Nivau Mode -->
+        <div id="nivauContainer" style="display: none;">
+            <div class="cardRow">
+                <div class="box-item">
                     <div class="flip-box">
                         <div class="flip-box-front text-center" style="background-image: url('./A1.webp');">
-                        <div class="inner color-white">
-                            <h3 class="flip-box-header">A1</h3>
-                            <img src="https://s25.postimg.cc/65hsttv9b/cta-arrow.png" alt="" class="flip-box-img">
-                        </div>
+                            <div class="inner color-white">
+                                <h3 class="flip-box-header">A1</h3>
+                                <img src="https://s25.postimg.cc/65hsttv9b/cta-arrow.png" alt="" class="flip-box-img">
+                            </div>
                         </div>
                         <div class="flip-box-back text-center" style="background-image: url('./aaa1.jpg');">
-                        <div class="innerback color-white">
-                            <h2 id="test">Best Score</h2>
-                            <h1 id="bsa1">0</h1>
-                            <button class="flip-box-button" onclick="selectLevel('A1')">A1 Start</button>
-                        </div>
-                        </div>
-                    </div>
-                    </div>
-                    <div class="box-item">
-                        <div class="flip-box">
-                            <div class="flip-box-front text-center filter-" style="background-image: url('./B1.webp');">
-                            <div class="inner color-white">
-                                <h3 class="flip-box-header">B1</h3>
-                                <p></p>
-                                <img src="https://s25.postimg.cc/65hsttv9b/cta-arrow.png" alt="" class="flip-box-img">
-                            </div>
-                            </div>
-                            <div class="flip-box-back text-center" style="background-image: url('./bbb1.jpg');">
-                                <div class="innerback color-white">
-                                <h2>Best Score</h2>
-                                <h1 id="bsb1">0</h1>
-                                <button class="flip-box-button" onclick="selectLevel('B1')">B1 Start</button>
-                            </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="box-item">
-                        <div class="flip-box">
-                            <div class="flip-box-front text-center" style="background-image: url('./C1.webp');">
-                            <div class="inner color-white">
-                                <h3 class="flip-box-header">C1</h3>
-                                <p></p>
-                                <img src="https://s25.postimg.cc/65hsttv9b/cta-arrow.png" alt="" class="flip-box-img">
-                            </div>
-                            </div>
-                            <div class="flip-box-back text-center" style="background-image: url('./ccc1.jpg');">
                             <div class="innerback color-white">
-                                <h2>Best Score</h2>
-                                <h1 id="bsc1">0</h1>
-                                <button class="flip-box-button" onclick="selectLevel('C1')">C1 Start</button>
-                            </div>
+                                <h2 id="test">Best Score</h2>
+                                <h1 id="bsa1">0</h1>
+                                <button class="flip-box-button" onclick="selectLevel('A1')">A1 Start</button>
                             </div>
                         </div>
                     </div>
                 </div>
-
-                <div class="row">
-                    <div class="box-item">
-                        <div class="flip-box">
-                            <div class="flip-box-front text-center" style="background-image: url('./A2.webp');">
-                            <div class="inner color-white">
-                                <h3 class="flip-box-header">A2</h3>
-                                <p></p>
-                                <img src="https://s25.postimg.cc/65hsttv9b/cta-arrow.png" alt="" class="flip-box-img">
-                            </div>
-                            </div>
-                            <div class="flip-box-back text-center" style="background-image: url('./aaa2.jpg');">
+                <div class="box-item">
+                    <div class="flip-box">
+                        <div class="flip-box-front text-center filter-" style="background-image: url('./B1.webp');">
+                        <div class="inner color-white">
+                            <h3 class="flip-box-header">B1</h3>
+                            <p></p>
+                            <img src="https://s25.postimg.cc/65hsttv9b/cta-arrow.png" alt="" class="flip-box-img">
+                        </div>
+                        </div>
+                        <div class="flip-box-back text-center" style="background-image: url('./bbb1.jpg');">
                             <div class="innerback color-white">
-                                <h2>Best Score</h2>
-                                <h1 id="bsa2">0</h1>
-                                <button class="flip-box-button" onclick="selectLevel('A2')">A2 Start</button>
-                            </div>
-                            </div>
+                            <h2>Best Score</h2>
+                            <h1 id="bsb1">0</h1>
+                            <button class="flip-box-button" onclick="selectLevel('B1')">B1 Start</button>
+                        </div>
                         </div>
                     </div>
-                    <div class="box-item">
-                        <div class="flip-box">
-                            <div class="flip-box-front text-center" style="background-image: url('./B2.webp');">
-                            <div class="inner color-white">
-                                <h3 class="flip-box-header">B2</h3>
-                                <p></p>
-                                <img src="https://s25.postimg.cc/65hsttv9b/cta-arrow.png" alt="" class="flip-box-img">
-                            </div>
-                            </div>
-                            <div class="flip-box-back text-center" style="background-image: url('./bbb2.jpg');">
-                            <div class="innerback color-white">
-                                <h2>Best Score</h2>
-                                <h1 id="bsb2">0</h1>
-                                <button class="flip-box-button" onclick="selectLevel('B2')">B2 Start</button>
-                            </div>
-                            </div>
+                </div>
+                <div class="box-item">
+                    <div class="flip-box">
+                        <div class="flip-box-front text-center" style="background-image: url('./C1.webp');">
+                        <div class="inner color-white">
+                            <h3 class="flip-box-header">C1</h3>
+                            <p></p>
+                            <img src="https://s25.postimg.cc/65hsttv9b/cta-arrow.png" alt="" class="flip-box-img">
+                        </div>
+                        </div>
+                        <div class="flip-box-back text-center" style="background-image: url('./ccc1.jpg');">
+                        <div class="innerback color-white">
+                            <h2>Best Score</h2>
+                            <h1 id="bsc1">0</h1>
+                            <button class="flip-box-button" onclick="selectLevel('C1')">C1 Start</button>
+                        </div>
                         </div>
                     </div>
-                    <div class="box-item">
+                </div>
+            </div>
+            <div class="cardRow">
+                <div class="box-item">
+                    <div class="flip-box">
+                        <div class="flip-box-front text-center" style="background-image: url('./A2.webp');">
+                        <div class="inner color-white">
+                            <h3 class="flip-box-header">A2</h3>
+                            <p></p>
+                            <img src="https://s25.postimg.cc/65hsttv9b/cta-arrow.png" alt="" class="flip-box-img">
+                        </div>
+                        </div>
+                        <div class="flip-box-back text-center" style="background-image: url('./aaa2.jpg');">
+                        <div class="innerback color-white">
+                            <h2>Best Score</h2>
+                            <h1 id="bsa2">0</h1>
+                            <button class="flip-box-button" onclick="selectLevel('A2')">A2 Start</button>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="box-item">
+                    <div class="flip-box">
+                        <div class="flip-box-front text-center" style="background-image: url('./B2.webp');">
+                        <div class="inner color-white">
+                            <h3 class="flip-box-header">B2</h3>
+                            <p></p>
+                            <img src="https://s25.postimg.cc/65hsttv9b/cta-arrow.png" alt="" class="flip-box-img">
+                        </div>
+                        </div>
+                        <div class="flip-box-back text-center" style="background-image: url('./bbb2.jpg');">
+                        <div class="innerback color-white">
+                            <h2>Best Score</h2>
+                            <h1 id="bsb2">0</h1>
+                            <button class="flip-box-button" onclick="selectLevel('B2')">B2 Start</button>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="box-item">
                     <div class="flip-box">
                         <div class="flip-box-front text-center filter-" style="background-image: url('./Random.webp');">
                         <div class="inner color-white">
@@ -161,93 +148,63 @@
                         <div class="innerback color-white">
                             <h2>Best Score</h2>
                             <h1 id="bsr">0</h1>
-                            <button class="flip-box-button" onclick="selectLevel('Gemischt')">Random Start</button>
+                            <button class="flip-box-button" onclick="selectLevel('Random')">Random Start</button>
                         </div>
                         </div>
-                    </div>
                     </div>
                 </div>
             </div>
-
-            
-            <div id="gameContainer">  
-                <!-- <h1 id="GameNivaue"></h1> -->
-                <h1>Wählen Sie Ihr Mode</h1>
-                
-                <section class="hero-section">
-                    <div class="card-grid">
-                        <a class="card" href="#" onclick="selectMode('ExamplesVerb')">
-                          <div class="card__background" style="background-image: url('./Verb.png')"></div>
-                          <div class="card__content">
-                            <p class="card__category">Wortschatz</p>
-                            <h3 class="card__heading">verbessert deine Verben</h3>
-                          </div>
-                        </a>
-                      <a class="card" href="#" onclick="selectMode('ExamplesNomen')">
-                        <div class="card__background" style="background-image: url('./Wortschatz.png')"></div>
-                        <div class="card__content">
-                          <p class="card__category">Wortschatz</p>
-                          <h3 class="card__heading">erweitert deinen Wortschatz</h3>
-                        </div>
-                      </a>
-                      <a class="card" href="#" onclick="selectMode('SynonymOposit')">
-                        <div class="card__background" style="background-image: url('./Synonymw.png')"></div>
-                        <div class="card__content">
-                          <p class="card__category">Wortschatz</p>
-                          <h3 class="card__heading">Synonyme und Gegensätze zu lernen</h3>
-                        </div>
-                      </li>
-                      <a class="card" href="#" onclick="selectMode('Heoren')">
-                        <div class="card__background" style="background-image: url('./Hören.png')"></div>
-                        <div class="card__content">
-                          <p class="card__category">Hören</p>
-                          <h3 class="card__heading"> schärft dein Hörverständnis</h3>
-                        </div>
-                      </a>
-                    <div>
-                  </section>
-
         </div>
-        <!-- <h1>Wählen Sie Ihr Niveau</h1> -->
-        <!-- <div class="grid-container">
-            <div class="grid-item level-a1" onclick="selectLevel('A1')">A1</div>
-            <div class="grid-item level-b1" onclick="selectLevel('B1')">B1</div>
-            <div class="grid-item level-c1" onclick="selectLevel('C1')">C1</div>
-            <div class="grid-item level-a2" onclick="selectLevel('A2')">A2</div>
-            <div class="grid-item level-b2" onclick="selectLevel('B2')">B2</div>
-            <div class="grid-item level-mixed" onclick="selectLevel('Gemischt')">Mixed</div>
-        </div> -->
 
 
-        
+        <!-- Game Mode -->
+        <div id="gameContainer" style="display: none;">
+            <div class="head">
+                <img id="backToMenu" src="./back.png" onclick="backToMenu()"></img> 
+                <h1 style="flex: 1; text-align: center;">Wählen Sie Ihr Mode</h1>
+                <h1 id="niveau" style="flex: 0; text-align: end; color: rgb(228, 224, 15);"></h1>
+            </div>
+
+            <section class="hero-section">
+                <div class="card-grid">
+                    <a class="card" href="#" onclick="selectMode('ExamplesVerb')">
+                      <div class="card__background" style="background-image: url('./Verb.png')"></div>
+                      <div class="card__content">
+                        <p class="card__category">Wortschatz</p>
+                        <h3 class="card__heading">verbessert deine Verben</h3>
+                      </div>
+                    </a>
+                  <a class="card" href="#" onclick="selectMode('ExamplesNomen')">
+                    <div class="card__background" style="background-image: url('./Wortschatz.png')"></div>
+                    <div class="card__content">
+                      <p class="card__category">Wortschatz</p>
+                      <h3 class="card__heading">erweitert deinen Wortschatz</h3>
+                    </div>
+                  </a>
+                  <a class="card" href="#" onclick="selectMode('SynonymOposit')">
+                    <div class="card__background" style="background-image: url('./Synonymw.png')"></div>
+                    <div class="card__content">
+                      <p class="card__category">Wortschatz</p>
+                      <h3 class="card__heading">Synonyme und Gegensätze zu lernen</h3>
+                    </div>
+                  </li>
+                  <a class="card" href="#" onclick="selectMode('Heoren')">
+                    <div class="card__background" style="background-image: url('./Hören.png')"></div>
+                    <div class="card__content">
+                      <p class="card__category">Hören</p>
+                      <h3 class="card__heading"> schärft dein Hörverständnis</h3>
+                    </div>
+                  </a>
+                </div>
+            </section>
+                
+        </div>            
+
+
+
     </div>
-
-    </div>
-
-
-    
-
-    <!-- <div id="limitContainer">
-        <h1>Runde ?</h1>
-        <input type="text" id="runde" class="input-field" placeholder="Runde">
-        <button class="submit-button" onclick="submitRound()">Bestätigen</button>
-    </div> -->
 
 </body>
 <script src="./Index.js"></script> 
-<script>
-    // var test;
-    // function name() {
-    //     fetch('http://localhost:3000/api/data')
-    //     .then(response => response.json())
-    //     .then(data => {
-    //         test = JSON.stringify(data);
-    //         console.log('test', test);
-    //     });
-    // }
-    
-</script>
 
 </html>
-
-<!-- var test = [{Deutsch: "Er kann gute Kuchen backen.", Persisch: "او کیک‌های خوبی می‌پزد"}]; -->

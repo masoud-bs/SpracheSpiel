@@ -70,7 +70,41 @@ async function getScore(user) {
 }
 
 
+async function createUser(user, password) {
+    return new Promise((resolve, reject) => {
+        dbUsers.get(`SELECT * FROM login WHERE username = ?`, [user], function(err, row) {
+            if (err) {
+                return reject(err);
+            }
+            if (row) {
+                resolve({ user: user, message: "0" });
+            } else {
+
+                dbUsers.run(`INSERT INTO login (username, password) VALUES (?, ?)`, [user, password], function(err) {
+                    if (err) {
+                        return reject(err);
+                    }
+                    const lastInsertedId = this.lastID;
+                    dbUsers.run(`INSERT INTO scoreboard (benutzerId, A1, A2, B1, B2, C1, Random) VALUES (?, 0, 0, 0, 0, 0, 0)`, [lastInsertedId], function(err) {
+                        if (err) {
+                            return reject(err);
+                        }
+                        resolve({ user: user, message: "1" });
+                    });
+                });
+
+            }
+
+            
+        });
+    });
+}
+
+
+
+
 async function getUser(name, id) {
+
     return new Promise((resolve, reject) => {
         dbUsers.all(`SELECT * FROM login WHERE username = ? AND password = ?`, [name, id], async (err, rows) => {
             if (err) {
@@ -94,6 +128,7 @@ async function getUser(name, id) {
 
 module.exports = {
     setScore,
-    getUser
+    getUser,
+    createUser
 };
 // module.exports = setScore;

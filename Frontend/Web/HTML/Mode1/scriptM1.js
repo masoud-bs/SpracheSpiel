@@ -153,6 +153,7 @@ function checkAnswer(selectedWord, removedWord , index, objekt) {
     let indexExists = history.some(entry => entry.index === counter);
     let answerStatus;
     
+    console.log('selectedWord' , selectedWord , 'removedWord' , removedWord);
     if (selectedWord === removedWord) {
 
         feedback.textContent = "Richtig!";  feedback.style.color = "rgb(0 255 250)"; 
@@ -297,17 +298,20 @@ function hearts() {
 }
 
 function heartsRemove() {
-    const imageBasePath = 'https://deutschkenntnis.onrender.com/heartLost.png';
+    // const imageBasePath = 'https://deutschkenntnis.onrender.com/heartLost.png';
+    const imageBasePath = 'http://localhost:3000/heartLost.png';
     const images = container.getElementsByTagName('img'); 
     
     if (images.length > 0) {
 
         for (let i = images.length - 1; i >= 0; i--) {
             
-            if (images[i].src == "https://deutschkenntnis.onrender.com/heart.png") {
+            if (images[i].src == "http://localhost:3000/heart.png") {
+            // if (images[i].src == "https://deutschkenntnis.onrender.com/heart.png") {
                 
                 lost++;
-                images[i].src = "https://deutschkenntnis.onrender.com/heartLost.png";
+                // images[i].src = "https://deutschkenntnis.onrender.com/heartLost.png";
+                images[i].src = "http://localhost:3000/heartLost.png";
 
                 if (lost === 5) {
                     console.log('You Lost !');

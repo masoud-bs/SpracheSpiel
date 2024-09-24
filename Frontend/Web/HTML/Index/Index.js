@@ -8,23 +8,24 @@ let benuzerInfos = JSON.parse(localStorage.getItem("spielDaten")); if (benuzerIn
 
 function onLoad() {
 
-    if (localStorage.getItem('spielDaten')) {
+    // if (localStorage.getItem('spielDaten')) {
 
-        // let data =  localStorage.getItem('spielDaten');
-        // let jdata = JSON.parse(data);
-        // let benuzer = jdata.name;
-        // username = benuzer;
-        // // alert('Willkommen, ' + benuzer + '!');
-        // // fetch(`https://deutschkenntnis.onrender.com/api/getScore?name=${benuzer}`);
-        // fetch(`http://localhost:3000/api/getScore?name=${benuzer}`);
+    //     // let data =  localStorage.getItem('spielDaten');
+    //     // let jdata = JSON.parse(data);
+    //     // let benuzer = jdata.name;
+    //     // username = benuzer;
+    //     // // alert('Willkommen, ' + benuzer + '!');
+    //     // // fetch(`https://deutschkenntnis.onrender.com/api/getScore?name=${benuzer}`);
+    //     // fetch(`http://localhost:3000/api/getScore?name=${benuzer}`);
         
-        document.getElementById('nameContainer').style.display = 'none';
-        document.getElementById('Container').style.display = 'block';
+    //     document.getElementById('nameContainer').style.display = 'none';
+    //     document.getElementById('nivauContainer').style.display = 'none';
+    //     document.getElementById('nivauContainer').style.display = 'none';
 
-    } else {
-        document.getElementById('nameContainer').style.display = 'block';
-        document.getElementById('Container').style.display = 'none';
-    }
+    // } else {
+    //     document.getElementById('nameContainer').style.display = 'block';
+    //     document.getElementById('nivauContainer').style.display = 'none';
+    // }
 
     // 
     // // // benuzerInfos = JSON.parse(localStorage.getItem("spielDaten"));
@@ -37,21 +38,26 @@ function onLoad() {
     // //     document.getElementById('Container').style.display = 'block';
     // // }
 }
-
-document.addEventListener('DOMContentLoaded', (event) => {
-    document.getElementById('nameContainer').style.display = 'block';
-    // document.getElementById('nameContainer').style.display = 'none';
-    document.getElementById('gameContainer').style.display = 'none';
-    document.getElementById('GameNivaue').style.display = 'none';
-    // selectMode();
-});
-
+// document.addEventListener('DOMContentLoaded', (event) => {
+//     console.log('DOM vollständig geladen');
+    
+//     // Hier legst du fest, ob das nameContainer anfangs angezeigt werden soll oder nicht
+//     const benutzerInfos = JSON.parse(localStorage.getItem("spielDaten"));
+//     if (benutzerInfos) {
+//         // Benutzer ist bereits eingeloggt
+//         // document.getElementById('nameContainer').style.display = 'block';
+//         // document.getElementById('nivauContainer').style.display = 'block';
+//     } else {
+//         // Benutzer muss sich anmelden
+//         document.getElementById('nameContainer').style.display = 'block';
+//         document.getElementById('nivauContainer').style.display = 'none';
+//     }
+// });
 
 document.getElementById('loginForm').addEventListener('submit', function(event) {
     event.preventDefault(); // Verhindert das Neuladen der Seite
-    submitName(); // Ruft deine Logik zum Übermitteln der Anmeldedaten auf
+    submitName(); // Ruft die Funktion zum Übermitteln der Anmeldedaten auf
 });
-
 
 async function submitName() {
     const benutzerName = document.getElementById('username').value;
@@ -59,41 +65,46 @@ async function submitName() {
     const username = benutzerName.toLowerCase();
 
     if (username && kenn) {
-        fetch(`http://localhost:3000/api/getUsers?name=${username}&pass=${kenn}`)
-            .then(response => {
-                return response.json();
-            })
-            .then(userInfo => {
+        try {
+            const response = await fetch(`http://localhost:3000/api/getUsers?name=${username}&pass=${kenn}&re=in`);
+            const userInfo = await response.json();
+            
+            if (userInfo && userInfo.user) {
+                // Benutzer erfolgreich eingeloggt
+                const scores = userInfo.scores[0];
 
-                if (userInfo && userInfo.user) {
-                    
-                    const scores = userInfo.scores[0];  
-                    console.log(scores)
+                console.log(userInfo);
+                document.getElementById('nameContainer').style.display = 'none';
+                document.getElementById('mainHead').style.display = 'flex';
+                document.getElementById('benutzername').innerText = userInfo.user.username;
+                document.getElementById('nivauContainer').style.display = 'block';
 
-                    document.getElementById('nameContainer').style.display = 'none';
-                    document.getElementById('Container').style.display = 'block';
-
-                    for (let niveau in scores) {
-                        if (niveau !== 'benutzerId') {  
-                            let punkte = scores[niveau];
-                            document.getElementById('bs' + niveau.toLowerCase()).innerHTML = punkte !== null ? punkte : '0';  // Falls null, setze 0
-                        }
+                for (let niveau in scores) {
+                    if (niveau !== 'benutzerId') {
+                        let punkte = scores[niveau];
+                        console.log(punkte)
+                        document.getElementById('bs' + niveau.toLowerCase()).innerHTML = punkte !== null ? punkte : '0';
                     }
-
-                    
                 }
-                else {
-                    document.getElementById('welcomeMessage').innerText = 'Benutzer oder Password ist falsch.!';
-                    document.getElementById('welcomeMessage').style.color = 'red';
-                }
-
-            })
-            .catch(error => {
-                document.getElementById('welcomeMessage').innerText = 'Ein Fehler ist aufgetreten.';
-            });
+            } else {
+                document.getElementById('welcomeMessage').innerText = 'Benutzer oder Passwort ist falsch.';
+                document.getElementById('welcomeMessage').style.color = 'red';
+            }
+        } catch (error) {
+            document.getElementById('welcomeMessage').innerText = 'Ein Fehler ist aufgetreten.';
+            console.error('Fehler:', error);
+        }
     }
 }
 
+
+
+function backToMenu() {
+    
+    document.getElementById('gameContainer').style.display = 'none';  
+    document.getElementById('nivauContainer').style.display = 'block';   
+
+}
 
 function SignOut() {
     // window.location.replace(`http://127.0.0.1:5500/Frontend/Web/HTML/Index/Indexnew.html`);
@@ -101,48 +112,28 @@ function SignOut() {
     // window.location.replace(`https://deutschkenntnis.onrender.com`);
 }
 
-document.addEventListener('DOMContentLoaded', (event) => {
-    const userCircle = document.getElementById('userCircle');
-    const dropdownMenu = document.getElementById('dropdownMenu');
 
-    // Toggle the dropdown menu visibility when the user circle is clicked
-    // userCircle.addEventListener('click', () => {
-    //     dropdownMenu.style.display = dropdownMenu.style.display === 'none' ? 'block' : 'none';
-    // });
-
-    // Hide the dropdown menu when clicking outside of it
-    // document.addEventListener('click', (event) => {
-    //     if (!userCircle.contains(event.target)) {
-    //         dropdownMenu.style.display = 'none';
-    //     }
-    // });
-
-    // Example event handlers for the links
-    // editAccountLink.addEventListener('click', (event) => {
-    //     event.preventDefault();
-    //     alert('Account bearbeiten clicked!');
-    // });
-
-    // signOutLink.addEventListener('click', (event) => {
-    //     event.preventDefault();
-    //     localStorage.removeItem('spielDaten');
-    //     window.location.reload();
-    // });
-});
 
 
 function selectLevel(level) {
+
     niv = level;
-    document.getElementById('levelContainer').style.display = 'none';   
-    document.getElementById('gameContainer').style.display = 'block';   
-    document.getElementById('GameNivaue').innerText = 'Niveau : ' + level;   
-    document.getElementById('GameNivaue').style.display = 'block';   
+    document.getElementById('nivauContainer').style.display = 'none';   
+    document.getElementById('gameContainer').style.display = 'block'; 
+    document.getElementById('niveau').innerText = level; 
 }
+
+// async function signUpPage() { 
+
+//     await fetch(`http://localhost:3000/api/signup`);
+//     // window.location.replace(`http://localhost:3000/Frontend/Web/HTML/SignUp/signUp.html`);
+
+// }
 
 function selectMode(mode) {
     game = mode;
     document.getElementById('gameContainer').style.display = 'none';
-    document.getElementById('GameNivaue').style.display = 'none';
+    // document.getElementById('GameNivaue').style.display = 'none';
     // document.getElementById('limitContainer').style.display = 'block';
     const runde = 100;
     submitRound(runde);

@@ -43,6 +43,7 @@ async function loadJSONData() {
 
 
 function listVorbereiten() {
+    stopAnimation();
     // objekt = m1Org[counter];
     initializeExercise(m1Org[counter]);
 }
@@ -71,12 +72,14 @@ function findeVerb(objekt) {
 
 function createSpan(words, verbs) { 
     let breakloop = false;
+    
     for (let i = 0; i < words.length; i++) {
         let elem = words[i].toLowerCase();
         if (verbs.includes(elem)) {
             randomIndex.push([i]);
             removedWords.push(words[i]);
             words[i] = '<span class="blank">____</span>';
+            //Für trenbare Verben !!! ist Hier
             breakloop = true;
         }
         if (breakloop) {
@@ -153,8 +156,10 @@ function checkAnswer(selectedWord, removedWord , index, objekt) {
     let indexExists = history.some(entry => entry.index === counter);
     let answerStatus;
     
-    console.log('selectedWord' , selectedWord , 'removedWord' , removedWord);
+    
     if (selectedWord === removedWord) {
+
+        startAnimation();
 
         feedback.textContent = "Richtig!";  feedback.style.color = "rgb(0 255 250)"; 
 
@@ -169,6 +174,7 @@ function checkAnswer(selectedWord, removedWord , index, objekt) {
 
         buttons[index].style.background = 'green';
         [...document.getElementsByClassName("option-button")].forEach(button => button.disabled = true);
+
 
         answerStatus = 'Richtig';
         
@@ -196,7 +202,7 @@ function checkAnswer(selectedWord, removedWord , index, objekt) {
     }
 
     if (!indexExists) {
-        history.push({index: counter, antwort: answerStatus});
+        history.push({index: counter, antwort: answerStatus, erlaub: 'nein'});
         answerStatus === 'Richtig' ? punkt += 10 : null;
         if (punkt % 100 === 0){
             addHearts();
@@ -216,7 +222,7 @@ function addHearts() {
         if (images[i].src == "https://deutschkenntnis.onrender.com/heartLost.png") {
             
             images[i].src = "https://deutschkenntnis.onrender.com/heart.png"
-            console.log('GHALBBBB', images[i].src);
+            
             break;
         }
 
@@ -236,52 +242,71 @@ function navButton(button){
         // counter--;
         // listVorbereiten();
     } else {
+
+
         counter++;
         feedback.textContent = '';
+        
         listVorbereiten();
     }
 }
 
-function ergebnis(){
-    
-    const popupContainer = document.getElementById('popupContainer');
-    const ergebnisListeDiv = document.getElementById('ergebnisListe');
+function ergebnis() {
 
-    ergebnisListeDiv.innerHTML = "";
+    const ergebnisList = document.getElementById('ergebnisList');
+    
+    // Überprüfen und alte Inhalte entfernen, um Duplikate zu vermeiden
+    ergebnisList.innerHTML = '';
 
     const ul = document.createElement('ul');
+
     history.forEach(item => {
 
         const li = document.createElement('li');
         const icon = document.createElement('img');
-
+        
         if  (item.antwort === "Falsch") {
 
             icon.src = './false.png'; 
             icon.alt = 'Icon';
-            icon.style.width = '24px'; 
-            icon.style.marginRight = '10px';
+            icon.style.width = '15px'; 
+            icon.style.marginRight = '7px';
 
         } else {
 
             icon.src = './richtig.png'; 
             icon.alt = 'Icon';
-            icon.style.width = '24px'; 
-            icon.style.marginRight = '10px';
+            icon.style.width = '15px'; 
+            icon.style.marginRight = '7px';
 
         }
-
+        
+        const leftText = document.createElement('span');
+        leftText.classList.add('left-text');
+        leftText.appendChild(document.createTextNode(m1Org[item.index].D));
+        
+        const centerText = document.createElement('span');
+        centerText.classList.add('center-text');
+        centerText.appendChild(document.createTextNode(m1Org[item.index].P));
+        
         li.appendChild(icon);
-        li.appendChild(document.createTextNode(m1Org[item.index].D));
-        // li.appendChild(document.createTextNode(m1Org[item.index].Deutsch));
+        li.appendChild(leftText);
+        li.appendChild(centerText);
         
         ul.appendChild(li);
     });
 
-    ergebnisListeDiv.appendChild(ul);
-    popupContainer.style.display = 'flex';
-    
+    ergebnisList.appendChild(ul);
+
+    // Zeige das Popup an
+    document.getElementById('popupContainer').style.display = 'flex';
 }
+
+// Funktion zum Schließen des Popups
+function closePopup() {
+    document.getElementById('popupContainer').style.display = 'none';
+}
+
 
 function hearts() {
     
@@ -326,16 +351,9 @@ function heartsRemove() {
     }
 }
 
-// Funktion zum Auslösen des Game Over Zustands beim Laden der Seite
-function showGameOver() {
-    const overlay = document.getElementById('game-over-overlay');
-    const gameOverWindow = document.getElementById('game-over-window');
-    
-    overlay.classList.add('visible'); // Overlay sichtbar machen
-    gameOverWindow.classList.remove('hidden'); // Fenster anzeigen
-}
 
-// // Funktion zum Neustarten des Spiels
+
+//SETSCORE GO TO HOMEPAGE  ----------------------------------------------------------------
 function menu() {
 
     let benuzerInfos = JSON.parse(localStorage.getItem("spielDaten"));
@@ -349,50 +367,40 @@ function menu() {
 }
 
 function endGame() {
-    activateBlur();
-    disabledButton();
-    // showGameOver();
-}
-
-function disabledButton() {
-
-    let boxes = document.getElementsByClassName('box-container');
-    for (let box of boxes) {
-        let buttons = box.getElementsByTagName('button');
-        let images = box.getElementsByTagName('img');
-        for (let button of buttons) {
-            button.disabled = true;
-        }
-        for (let image of images) {
-            image.disabled = true;
-        }
-    }
-
-    document.getElementById('nextBtn').disabled= true;
-}
-
-function activateBlur() {
-    // document.getElementById('nextBtn').style.filter= 'blur(15px)';
-    // let box = document.getElementsByClassName('box-container');
-    // // document.getElementsById('game-over-overlay').display = 'block';
-
-    // // box[0].style.filter= 'grayscale(2)';
-    // box[0].style.filter= 'blur(15px) grayscale(1)';
-    let gOver = document.querySelector(".gameOver");
-    let pageCover = document.querySelector(".pageCover");
-    let container = document.querySelector(".box-container");
-
-    gOver.classList.remove("hidden");
-    pageCover.classList.remove("hidden"); 
-    container.addEventListener("focused", preventFocus);
+    document.getElementsByClassName('popup')[0].style.display = 'block';
 }
 
 function preventFocus (evt){
     evt.preventDefault();
-  }
-function closePopup() {
-    document.getElementById('popupContainer').style.display = 'none';
 }
+
+
+// Funktion zum Starten der Animation
+function startAnimation() {
+    const nextBtn = document.getElementById("nextBtn");
+    nextBtn.style.animationPlayState = "running";
+    nextBtn.style.setProperty('--beforeAnimation-play-state', 'running');
+}
+  
+  // Funktion zum Stoppen der Animation
+function stopAnimation() {
+    const nextBtn = document.getElementById("nextBtn");
+    nextBtn.style.animationPlayState = "paused";
+    nextBtn.style.setProperty('--beforeAnimation-play-state', 'paused');
+}
+  
+  // Start oder Stopp der Animation basierend auf dem aktuellen Zustand
+// function toggleAnimation() {
+//     const nextBtn = document.getElementById("nextBtn");
+//     const currentState = window.getComputedStyle(nextBtn).animationPlayState;
+
+//     if (currentState === "running") {
+//         stopAnimation();
+//     } else {
+//         startAnimation();
+//     }
+// }
+  
 
 
 

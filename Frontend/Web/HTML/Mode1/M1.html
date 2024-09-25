@@ -8,17 +8,31 @@
     <link rel="stylesheet" href="stylesM1.css">
 </head>
 <body>
+
+    <div class="popup" style="display: none;">
+
+        <div class="showText">
+            <a id="menu" href="#" onclick="menu()">
+                <img src="./home.png" alt="Menu" style="width: 70px; height: auto; margin-right: 10px;">
+            </a>
+            <p> Game Over !!! </p>
+            <a id="ergebnis" href="#" onclick="ergebnis()">
+                <img src="./ergebnisse.png" alt="Buch öffnen" style="width: 70px; height: auto; margin-left: 10px;">
+            </a>
+        </div>
+
+    </div>
     
-    <div class="box-container">
+    <div id="mainCard">
         <div class="upContainer">
             <a id="menu" href="#" onclick="menu()">
-                <img src="./home.png" alt="Menu" style="width: 100px; height: auto;">
+                <img src="./home.png" alt="Menu" style="width: 70px; height: auto;">
             </a>
 
             <div id="heartsContainer"></div>
 
             <a id="ergebnis" href="#" onclick="ergebnis()">
-                <img src="./ergebnisse.png" alt="Buch öffnen" style="width: 100px; height: auto;">
+                <img src="./ergebnisse.png" alt="Buch öffnen" style="width: 70px; height: auto;">
             </a>
         </div>
         
@@ -44,35 +58,18 @@
         </div>
     </div>
 
-
-
-    <div class="hidden pageCover"></div>
-
-
-
-    <div class="hidden gameOver">
-        <div class="game-over-window">
-            <h1 style="color: black;">Game Over</h1>
-            <a id="menu" href="#" onclick="menu()">
-                <img src="./home.png" alt="Menu" style="width: 100px; height: auto;">
-            </a>
-            <a id="ergebnis" href="#" style="margin-left: 40px;" onclick="ergebnis()">
-                <img src="./ergebnisse.png" alt="Buch öffnen" style="width: 100px; height: auto;">
-            </a>
-        </div>
-    </div>
-
-    <!-- Popup-Container -->
-    <!-- <div id="popupContainer" style="display: none;">
-        <div id="popupContent">
+    <div id="popupContainer" style="display: none;">
+        <div class="ergebnisHeader">
             <a id="closePopup" href="#" style="margin-left: 40px;" onclick="closePopup()">
                 <img src="./closed.png" alt="Buch öffnen" style="width: 100px; height: auto;">
-            </a> -->
-            <!-- <button id="closePopup" onclick="closePopup()">Schließen</button> -->
-            <!-- <div id="ergebnisListe"></div>
+            </a>
         </div>
-    </div> -->
+        <div id="ergebnisList">
 
+        </div>
+        
+    </div>
+  
     <button id="nextBtn" class="nav-buttonn" onclick="navButton('next')">
         <span class="rotated-arrow-next">&larr;</span>
     </button>

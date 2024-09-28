@@ -8,57 +8,72 @@
     <link rel="stylesheet" href="stylesM4.css">
 </head>
 <body>
-    <div class="container">
-        <div id="heartsContainer"></div>
+
+    <div class="popup" style="display: none;">
+
+        <div class="showText">
+            <a id="menu" href="#" onclick="menu()">
+                <img src="./home.png" alt="Menu" style="width: 70px; height: auto; margin-right: 10px;">
+            </a>
+            <p> Game Over !!! </p>
+            <a id="ergebnis" href="#" onclick="ergebnis()">
+                <img src="./ergebnisse.png" alt="Buch öffnen" style="width: 70px; height: auto; margin-left: 10px;">
+            </a>
+        </div>
+
+    </div>
+    
+    <div id="mainCard">
+        <div class="upContainer">
+            <a id="menu" href="#" onclick="menu()">
+                <img src="./home.png" alt="Menu" style="width: 70px; height: auto;">
+            </a>
+
+            <div id="heartsContainer"></div>
+
+            <a id="ergebnis" href="#" onclick="ergebnis()">
+                <img src="./ergebnisse.png" alt="Buch öffnen" style="width: 70px; height: auto;">
+            </a>
+        </div>
+        
         <h1 id="info"></h1>
         <div class="card-navigation">
             <div class="card-content">
                 <p id="persisch"></p>
                 <p id="sentence"></p>
                 <div id="options"></div>
-                <br>
-                <div style="display: grid; grid-template-columns: auto auto;">
+                
+                <div class="bedeutung">
                     <p id="wordsBedeutung"></p>
+                    <p id="feedback"></p>
                     <p id="verb"></p>
                 </div>
-                <p id="feedback"></p>
-                <br>
-                <a id="menu" href="#" onclick="menu()">
-                    <img src="./home.png" alt="Menu" style="width: 100px; height: auto;">
-                </a>
-                <span style="display: inline-block; width: 20px;"></span>
-                <a id="ergebnis" href="#" onclick="ergebnis()">
-                    <img src="./ergebnisse.png" alt="Buch öffnen" style="width: 100px; height: auto;">
-                </a>
+                
+
+                <div id="checkbox">
+                    <h3 style="margin-right: 10px;">Automatisch weiter </h3>
+                    <input id="inputCheckbox" type="checkbox" checked="checked">
+                </div>
             </div>
         </div>
     </div>
-    <div id="game-over-overlay">
-        <div id="game-over-window" class="hidden">
-            <h1 style="color: black;">Game Over</h1>
-            <a id="menu" href="#" onclick="menu()">
-                <img src="./home.png" alt="Menu" style="width: 100px; height: auto;">
-            </a>
-            <a id="ergebnis" href="#" style="margin-left: 40px;" onclick="ergebnis()">
-                <img src="./ergebnisse.png" alt="Buch öffnen" style="width: 100px; height: auto;">
-            </a>
-        </div>
-    </div>
 
-    <!-- Popup-Container -->
-    <div id="popupContainer">
-        <div id="popupContent">
+    <div id="popupContainer" style="display: none;">
+        <div class="ergebnisHeader">
             <a id="closePopup" href="#" style="margin-left: 40px;" onclick="closePopup()">
                 <img src="./closed.png" alt="Buch öffnen" style="width: 100px; height: auto;">
             </a>
-            <!-- <button id="closePopup" onclick="closePopup()">Schließen</button> -->
-            <div id="ergebnisListe"></div>
         </div>
-    </div>
+        <div id="ergebnisList">
 
+        </div>
+        
+    </div>
+  
     <button id="nextBtn" class="nav-buttonn" onclick="navButton('next')">
         <span class="rotated-arrow-next">&larr;</span>
     </button>
-    <script src="scriptM4.js"></script>
+
+<script src="scriptM4.js"></script>
 </body>
 </html>

@@ -1,9 +1,12 @@
+// import niv from '../HauptMenu/Menu.js';
 let m1Org, m1Copy, example, words, objekt, persisch;
 let counter = 0, punkt = 50;
 let live = 5;
 let history = [], randomIndex = [], removedWords = [];
 let lost = 0;
 let bantwort;
+
+// console.log(niv);
 
 const container = document.getElementById('heartsContainer');
 const feedback = document.getElementById("feedback");
@@ -43,6 +46,7 @@ async function loadJSONData() {
 
 
 function listVorbereiten() {
+
     stopAnimation();
     // objekt = m1Org[counter];
     initializeExercise(m1Org[counter]);
@@ -213,15 +217,36 @@ function checkAnswer(selectedWord, removedWord , index, objekt) {
     
 }
 
+document.addEventListener('keydown', function(event) {
+    
+    if (event.key === 'ArrowRight') {
+        navButton('ArrowRight');
+    }
+});
+
+function navButton(button){
+    if (button === 'prev') {
+        // feedback.textContent = '';
+        // counter--;
+        // listVorbereiten();
+    } else {
+        counter++;
+        feedback.textContent = '';
+        listVorbereiten();
+    }
+}
+
 function addHearts() {
     const heartsContainer = document.getElementById('heartsContainer');
     let images = heartsContainer.getElementsByTagName('img');
 
     for (let i = 0; i <= images.length -1; i++) {
             
-        if (images[i].src == "https://deutschkenntnis.onrender.com/heartLost.png") {
+        // if (images[i].src == "https://deutschkenntnis.onrender.com/heartLost.png") {
+        if (images[i].src == "http://localhost:3000/heartLost.png") {
             
-            images[i].src = "https://deutschkenntnis.onrender.com/heart.png"
+            // images[i].src = "https://deutschkenntnis.onrender.com/heart.png"
+            images[i].src = "http://localhost:3000/heart.png"
             
             break;
         }
@@ -229,27 +254,9 @@ function addHearts() {
     }
 }
 
-document.addEventListener('keydown', function(event) {
-    
-    if (event.key === 'ArrowRight') {
-        navButton('ArrowRight');
-    }
-});
+
             
-function navButton(button){
-    if (button === 'prev') {
-        // feedback.textContent = '';
-        // counter--;
-        // listVorbereiten();
-    } else {
 
-
-        counter++;
-        feedback.textContent = '';
-        
-        listVorbereiten();
-    }
-}
 
 function ergebnis() {
 
@@ -354,17 +361,49 @@ function heartsRemove() {
 
 
 //SETSCORE GO TO HOMEPAGE  ----------------------------------------------------------------
-function menu() {
+async function menu() {
+    let infoStorage = JSON.parse(localStorage.getItem("spielDaten"));
+    const nivau = localStorage.getItem("niv");
+    let score = infoStorage.scores[0];
+    
+    if (score.hasOwnProperty(nivau)) {
+        if (punkt > score[nivau] ) {
+            score[nivau] = punkt;
+            localStorage.setItem("spielDaten", JSON.stringify(infoStorage));
 
-    let benuzerInfos = JSON.parse(localStorage.getItem("spielDaten"));
-    benuzerInfos.punkte = punkt;
-    localStorage.setItem("spielDaten", JSON.stringify(benuzerInfos));;
-    // alert(benuzerInfos.name);
-    fetch(`https://deutschkenntnis.onrender.com/api/setScore?name=${benuzerInfos.name}&punkte=${benuzerInfos.punkte}&niveau=${benuzerInfos.niveau}&modus=${benuzerInfos.modus}`);
+            try {
 
-    window.location.replace("./Index.html");
+                const response = await fetch(`http://localhost:3000/api/setScore?name=${infoStorage.user.username}&punkt=${punkt}&niveau=${nivau}`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP-Fehler! Status: ${response.status}`);
+                }
+        
+        
+                const userInfo = await response.json();
+        
+                // if (userInfo) {
+        
+                    // console.log('YEEEES')
+                    // console.log(userInfo);
+                    // window.location.replace(`http://localhost:3000/menu?name=${userInfo.user.username}`);
+                    // window.location.replace(`http://localhost:3000/menu?name=${infoStorage.user.username}`);
+        
+                // } else {
+                //     console.error('Unerwartetes Format der Antwort:', messageSetScore);
+                // }
+        
+            } catch (error) {
+                console.error('Fehler:', error);
+            }
 
+        }
+        window.location.replace(`http://localhost:3000/menu?name=${infoStorage.user.username}`);
+    }
+
+    
 }
+
 
 function endGame() {
     document.getElementsByClassName('popup')[0].style.display = 'block';
@@ -374,10 +413,9 @@ function preventFocus (evt){
     evt.preventDefault();
 }
 
-
-// Funktion zum Starten der Animation
 function startAnimation() {
     const nextBtn = document.getElementById("nextBtn");
+    nextBtn.disabled = false;
     nextBtn.style.animationPlayState = "running";
     nextBtn.style.setProperty('--beforeAnimation-play-state', 'running');
 }
@@ -385,23 +423,11 @@ function startAnimation() {
   // Funktion zum Stoppen der Animation
 function stopAnimation() {
     const nextBtn = document.getElementById("nextBtn");
+    nextBtn.disabled = true;
     nextBtn.style.animationPlayState = "paused";
     nextBtn.style.setProperty('--beforeAnimation-play-state', 'paused');
 }
   
-  // Start oder Stopp der Animation basierend auf dem aktuellen Zustand
-// function toggleAnimation() {
-//     const nextBtn = document.getElementById("nextBtn");
-//     const currentState = window.getComputedStyle(nextBtn).animationPlayState;
-
-//     if (currentState === "running") {
-//         stopAnimation();
-//     } else {
-//         startAnimation();
-//     }
-// }
-  
-
 
 
 loadJSONData();

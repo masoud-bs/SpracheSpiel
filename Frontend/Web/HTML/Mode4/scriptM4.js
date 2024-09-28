@@ -8,6 +8,8 @@ let bantwort;
 const container = document.getElementById('heartsContainer');
 const feedback = document.getElementById("feedback");
 const info = document.getElementById("info");
+
+
 async function loadJSONData() {
 
     let data =  sessionStorage.getItem('data');
@@ -24,6 +26,7 @@ async function loadJSONData() {
 
 
 function listVorbereiten() {
+    stopAnimation();
     initializeExercise(m1Org[counter]);
 }
 
@@ -151,6 +154,8 @@ function checkAnswer(selectedWord, removedWord , index, objekt) {
     
     if (selectedWord === removedWord) {
 
+        startAnimation();
+
         feedback.textContent = "Richtig!";  feedback.style.color = "rgb(0 255 250)"; 
 
         document.getElementById("sentence").innerHTML = example;
@@ -169,12 +174,22 @@ function checkAnswer(selectedWord, removedWord , index, objekt) {
         
         document.getElementById("wordsBedeutung").innerHTML = objekt.PNomen;
 
+
+        
+
         if (objekt.Type !== "اسم") {
             document.getElementById("verb").innerHTML = objekt.Nomen;
         } else {
             document.getElementById("verb").innerHTML = objekt.Nomen.charAt(0).toUpperCase() + objekt.Nomen.slice(1);
         }
 
+        //checkbox Check
+        const checkbox = document.getElementById("inputCheckbox");
+        if (checkbox.checked) {
+            setTimeout(() => {
+                navButton('ArrowRight');
+            }, 1000);
+        }
         
     } else {
         feedback.textContent = "Falsch, versuch es noch einmal.";
@@ -213,52 +228,70 @@ function navButton(button){
         // counter--;
         // listVorbereiten();
     } else {
+
+
         counter++;
         feedback.textContent = '';
+        
         listVorbereiten();
     }
 }
 
-function ergebnis(){
-    
-    const popupContainer = document.getElementById('popupContainer');
-    const ergebnisListeDiv = document.getElementById('ergebnisListe');
+function ergebnis() {
 
-    ergebnisListeDiv.innerHTML = "";
+    const ergebnisList = document.getElementById('ergebnisList');
+    
+    // Überprüfen und alte Inhalte entfernen, um Duplikate zu vermeiden
+    ergebnisList.innerHTML = '';
 
     const ul = document.createElement('ul');
+
     history.forEach(item => {
 
         const li = document.createElement('li');
         const icon = document.createElement('img');
-
+        
         if  (item.antwort === "Falsch") {
 
             icon.src = './false.png'; 
             icon.alt = 'Icon';
-            icon.style.width = '24px'; 
-            icon.style.marginRight = '10px';
+            icon.style.width = '15px'; 
+            icon.style.marginRight = '7px';
 
         } else {
 
             icon.src = './richtig.png'; 
             icon.alt = 'Icon';
-            icon.style.width = '24px'; 
-            icon.style.marginRight = '10px';
+            icon.style.width = '15px'; 
+            icon.style.marginRight = '7px';
 
         }
-
+        
+        const leftText = document.createElement('span');
+        leftText.classList.add('left-text');
+        leftText.appendChild(document.createTextNode(m1Org[item.index].Nomen));
+        
+        const centerText = document.createElement('span');
+        centerText.classList.add('center-text');
+        centerText.appendChild(document.createTextNode(m1Org[item.index].PNomen));
+        
         li.appendChild(icon);
-        li.appendChild(document.createTextNode(m1Org[item.index].D));
-        // li.appendChild(document.createTextNode(m1Org[item.index].Deutsch));
+        li.appendChild(leftText);
+        li.appendChild(centerText);
         
         ul.appendChild(li);
     });
 
-    ergebnisListeDiv.appendChild(ul);
-    popupContainer.style.display = 'flex';
-    
+    ergebnisList.appendChild(ul);
+
+    // Zeige das Popup an
+    document.getElementById('popupContainer').style.display = 'flex';
 }
+
+function closePopup() {
+    document.getElementById('popupContainer').style.display = 'none';
+}
+
 
 function hearts() {
     
@@ -280,10 +313,12 @@ function addHearts() {
 
     for (let i = 0; i <= images.length -1; i++) {
             
-        if (images[i].src == "https://deutschkenntnis.onrender.com/heartLost.png") {
+        // if (images[i].src == "https://deutschkenntnis.onrender.com/heartLost.png") {
+        if (images[i].src == "http://localhost:3000/heartLost.png") {
             
-            images[i].src = "https://deutschkenntnis.onrender.com/heart.png"
-            console.log('GHALBBBB', images[i].src);
+            // images[i].src = "https://deutschkenntnis.onrender.com/heart.png"
+            images[i].src = "http://localhost:3000/heart.png"
+            
             break;
         }
 
@@ -291,17 +326,20 @@ function addHearts() {
 }
 
 function heartsRemove() {
-    const imageBasePath = 'https://deutschkenntnis.onrender.com/heartLost.png';
+    // const imageBasePath = 'https://deutschkenntnis.onrender.com/heartLost.png';
+    const imageBasePath = 'http://localhost:3000/heartLost.png';
     const images = container.getElementsByTagName('img'); 
     
     if (images.length > 0) {
 
         for (let i = images.length - 1; i >= 0; i--) {
             
-            if (images[i].src == "https://deutschkenntnis.onrender.com/heart.png") {
+            if (images[i].src == "http://localhost:3000/heart.png") {
+            // if (images[i].src == "https://deutschkenntnis.onrender.com/heart.png") {
                 
                 lost++;
-                images[i].src = "https://deutschkenntnis.onrender.com/heartLost.png";
+                // images[i].src = "https://deutschkenntnis.onrender.com/heartLost.png";
+                images[i].src = "http://localhost:3000/heartLost.png";
 
                 if (lost === 5) {
                     console.log('You Lost !');
@@ -316,44 +354,72 @@ function heartsRemove() {
     }
 }
 
-// Funktion zum Auslösen des Game Over Zustands beim Laden der Seite
-function showGameOver() {
-    const overlay = document.getElementById('game-over-overlay');
-    const gameOverWindow = document.getElementById('game-over-window');
-    
-    overlay.classList.add('visible'); // Overlay sichtbar machen
-    gameOverWindow.classList.remove('hidden'); // Fenster anzeigen
+async function menu() {
+    let infoStorage = JSON.parse(localStorage.getItem("spielDaten"));
+    let nivau = localStorage.getItem("niv");
+    // console.log('Punkt:', punkt);  
+    try {
+        const response = await fetch(`http://localhost:3000/api/setScore?name=${infoStorage.user.username}&punkt=${punkt}&niveau=${localStorage.getItem("niv")}`);
+        
+        if (!response.ok) {
+            throw new Error(`HTTP-Fehler! Status: ${response.status}`);
+        }
+
+        const userInfo = await response.json();
+
+        if (userInfo) {
+
+            let userScore = infoStorage.scores[0];
+
+            if (userScore && userScore.hasOwnProperty(nivau)) {
+                userScore[nivau] = punkt;  // Setze den Punktwert für das entsprechende Niveau
+                console.log("Aktualisierte Scores:", userScore);
+
+                // Speichere die aktualisierten Spiel-Daten zurück in localStorage
+                localStorage.setItem("spielDaten", JSON.stringify(spielDaten));
+            } else {
+                console.log("Unbekanntes Niveau: ", nivau);
+            }
+
+            localStorage.setItem("spielDaten", JSON.stringify(infoStorage));
+
+            // localStorage.setItem("punkte", JSON.stringify(userInfo.user.punkte));
+            // window.location.replace(`http://localhost:3000/menu?name=${userInfo.user.username}`);
+            // window.location.replace(`http://localhost:3000/menu?name=${infoStorage.user.username}`);
+
+        } else {
+            console.error('Unerwartetes Format der Antwort:', messageSetScore);
+        }
+
+    } catch (error) {
+        console.error('Fehler:', error);
+    }
 }
 
-// // Funktion zum Neustarten des Spiels
-function menu() {
-
-    let benuzerInfos = JSON.parse(localStorage.getItem("spielDaten"));
-    benuzerInfos.punkte = punkt;
-    localStorage.setItem("spielDaten", JSON.stringify(benuzerInfos));;
-    // alert(benuzerInfos.name);
-    fetch(`https://deutschkenntnis.onrender.com/api/setScore?name=${benuzerInfos.name}&punkte=${benuzerInfos.punkte}&niveau=${benuzerInfos.niveau}&modus=${benuzerInfos.modus}`);
-
-    window.location.replace("./Index.html");
-
-}
 
 function endGame() {
-    activateBlur();
-    showGameOver();
+    document.getElementsByClassName('popup')[0].style.display = 'block';
 }
 
-function activateBlur() {
-    // Füge die Blur-Klasse zum Body hinzu
-    // document.body.classList.add('blurred');
-    document.querySelector('.container').classList.add('blurred');
-    document.querySelector('.nav-buttonn').classList.add('blurred');
-    
+function preventFocus (evt){
+    evt.preventDefault();
 }
 
-function closePopup() {
-    document.getElementById('popupContainer').style.display = 'none';
+function startAnimation() {
+    const nextBtn = document.getElementById("nextBtn");
+    nextBtn.disabled = false;
+    nextBtn.style.animationPlayState = "running";
+    nextBtn.style.setProperty('--beforeAnimation-play-state', 'running');
 }
+  
+  // Funktion zum Stoppen der Animation
+function stopAnimation() {
+    const nextBtn = document.getElementById("nextBtn");
+    nextBtn.disabled = true;
+    nextBtn.style.animationPlayState = "paused";
+    nextBtn.style.setProperty('--beforeAnimation-play-state', 'paused');
+}
+  
 
 
 

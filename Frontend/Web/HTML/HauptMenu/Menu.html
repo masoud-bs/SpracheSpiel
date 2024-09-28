@@ -6,13 +6,13 @@
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <title>Sprachlernspiel</title>
     <!-- <link rel="stylesheet" href="../CSS/IndexCSS.css"> -->
-    <link rel="stylesheet" type="text/css" href="./Index.css">
+    <link rel="stylesheet" type="text/css" href="./Menu.css">
     
 </head>
 
 <body >
 
-    <div id="mainHead" style="display: none;">
+    <div id="mainHead" style="display: flex;">
         <!-- <h4 id="GameNivaue" style="margin: auto;">Niveau : A2</h4> -->
         <h1 id="benutzername" style="margin-right: 10px; color: #fff important;  text-shadow: none important;"></h1>
         <img id="ImageSignOut" src="./signout.png" onclick="SignOut()" alt="Logout">
@@ -22,7 +22,7 @@
     <div id="mainCard">
         
         <!-- SignIn Page -->
-        <div id="nameContainer" style="display: block;">
+        <!-- <div id="nameContainer" style="display: block;">
             <h2 id="welcomeMessage"><strong>Willkommen zur Spielsprache</strong></h2>
             <section class="nameContainer">
                 <h1><strong style="color: chocolate;">Anmeldung</strong></h1> 
@@ -39,10 +39,10 @@
                     <h2>Noch kein Konto? </h2> <a href="/signup" style="margin: 5px;">Konto erstellen</a>
                 </div>
             </section>
-        </div>
+        </div> -->
 
         <!-- Nivau Mode -->
-        <div id="nivauContainer" style="display: none;">
+        <div id="nivauContainer" style="display: block;">
             <div class="cardRow">
                 <div class="box-item">
                     <div class="flip-box">
@@ -147,7 +147,7 @@
                         <div class="flip-box-back text-center" style="background-image: url('./rrr.jpg');">
                         <div class="innerback color-white">
                             <h2>Best Score</h2>
-                            <h1 id="bsr">0</h1>
+                            <h1 id="bsrandom">0</h1>
                             <button class="flip-box-button" onclick="selectLevel('Random')">Random Start</button>
                         </div>
                         </div>
@@ -205,6 +205,6 @@
     </div>
 
 </body>
-<script src="./Index.js"></script> 
+<script src="./Menu.js"></script> 
 
 </html>

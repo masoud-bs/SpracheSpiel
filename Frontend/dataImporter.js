@@ -19,43 +19,46 @@ let dbUsers = new sqlite3.Database(dbPathUsers, (err) => {
     }
 });
 async function setScore(entry) {
-    let { name, punkte, niveau, modus } = entry;
-    console.log('Parameter der setScore-Funktion:', entry);
-
+    let { name, punkt, niveau } = entry;
+    
+    punkt = parseInt(punkt, 10); 
+    
     return new Promise((resolve, reject) => {
-        // Zuerst überprüfen, ob ein Eintrag mit gleichem Name, Niveau und Modus existiert
-        db.get(`SELECT * FROM Scoreboard WHERE name = ? AND niveau = ? AND modus = ?`, [name, niveau, modus], (err, row) => {
+        dbUsers.get(`SELECT id FROM login WHERE username = ?`, [name], async (err, row) => {
             if (err) {
                 console.error(err.message);
                 return reject(err);
             }
-
+    
             if (row) {
-                // Eintrag existiert, also Update durchführen
-                db.run(`UPDATE Scoreboard SET punkte = ? WHERE name = ? AND niveau = ? AND modus = ?`, [punkte, name, niveau, modus], function(err) {
+                const benutzerId = row.id; 
+                const spaltenName = niveau;
+
+                db.run(`UPDATE Scoreboard SET ${spaltenName} = ? WHERE benutzerId = ?`, [punkt, benutzerId], async function(err) {
                     if (err) {
-                        console.error(err.message);
-                        reject(err);
-                    } else {
-                        console.log(`Eintrag aktualisiert: ${name}`);
-                        resolve(`Eintrag aktualisiert für ID ${row.id}`);
+                        console.error('Fehler beim Aktualisieren der Scoreboard-Tabelle:', err.message);
+                        return reject(err);
+                    }
+
+                    console.log('Updated Scoreboard');
+                    
+                    const user= {id: benutzerId, username: name};
+
+                    try {
+                        let userDataWithScores = await getScore(user);  
+                        resolve(userDataWithScores);  
+                    } catch (error) {
+                        reject(error);  
                     }
                 });
             } else {
-                // Eintrag existiert nicht, also Einfügen
-                db.run(`INSERT INTO Scoreboard (name, punkte, niveau, modus) VALUES (?, ?, ?, ?)`, [name, punkte, niveau, modus], function(err) {
-                    if (err) {
-                        console.error(err.message);
-                        reject(err);
-                    } else {
-                        console.log(`Eintrag hinzugefügt: ${name}`);
-                        resolve(`Eintrag hinzugefügt mit ID ${this.lastID}`);
-                    }
-                });
+                console.error('Benutzer nicht gefunden.');
+                reject('Benutzer nicht gefunden.');
             }
         });
-    });
+    });       
 }
+
 
 async function getScore(user) {
     return new Promise((resolve, reject) => {
@@ -99,20 +102,17 @@ async function createUser(user, password) {
         });
     });
 }
-
-
-
-
 async function getUser(name, id) {
 
     return new Promise((resolve, reject) => {
         dbUsers.all(`SELECT * FROM login WHERE username = ? AND password = ?`, [name, id], async (err, rows) => {
             if (err) {
-                reject(err);  // Fehlerbehandlung
+                reject(err); 
             } else {
                 if (rows.length > 0) {
                     try {
                         const userDataWithScores = await getScore(rows[0]);
+                        // console.log('userDataWithScores', userDataWithScores)
                         resolve(userDataWithScores);  
                     } catch (error) {
                         reject(error);  

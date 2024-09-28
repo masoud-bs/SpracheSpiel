@@ -2,7 +2,6 @@ async function signUpCheck(event) {
 
     event.preventDefault();
 
-    console.log('CLICKED');
     const benutzerName = document.getElementById('username').value;
     const kenn = document.getElementById('password').value;
     const rekenn = document.getElementById('re-password').value;

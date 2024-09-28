@@ -5,6 +5,7 @@ const findeKonjugiertesVerb = require('./scriptSprache.js');
 
 async function fetchRandomData(level, limit, mode) {
     
+
     const dbPath = path.join(__dirname,'../', 'Backend', 'DataBases', level + '.db');
     console.log('DB-->', dbPath);
     const useDB = new sqlite3.Database(dbPath, sqlite3.OPEN_READONLY);

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anmelden</title>
+    <link rel="stylesheet" type="text/css" href="./signIn.css">
+</head>
+
+<body>
+    <div id="mainCard">
+        <div id="nameContainer" style="display: block;">
+            <h2 id="welcomeMessage"><strong>Willkommen zur Spielsprache</strong></h2>
+            <section class="nameContainer">
+                <h1><strong style="color: chocolate;">Anmeldung</strong></h1> 
+                <form id="loginForm" onsubmit="submitName(event)" style="display: flex; flex-direction: column;">
+                    <label for="username" class="visually-hidden">Benutzername</label>
+                    <input type="text" id="username" class="input-field" placeholder="Benutzername" required>
+            
+                    <label for="password" class="visually-hidden">Kennwort</label>
+                    <input type="password" id="password" class="input-field" placeholder="Kennwort" required>
+            
+                    <button type="submit" class="signin-button">Anmelden</button>
+                </form>
+                <div class="row">
+                    <h2>Noch kein Konto? </h2> <a href="/signup" style="margin: 5px;">Konto erstellen</a>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+
+<script src="./signIn.js"></script> 
+</html>

@@ -1,43 +1,49 @@
+// const c = require("spacy");
 
 let niv;
 let game;
 let myList;
 let username, kenn;
-let benuzerInfos = JSON.parse(localStorage.getItem("spielDaten")); if (benuzerInfos) { document.getElementById('username').placeholder = benuzerInfos.name; }
+// document.getElementById('mainHead').style.display = 'flex';
+document.getElementById('benutzername').innerText = JSON.parse(localStorage.getItem("spielDaten")).user.username;
+// document.getElementById('nivauContainer').style.display = 'block';
 
 
-function onLoad() {
+// function onLoad() {
 
-    // if (localStorage.getItem('spielDaten')) {
+//     document.getElementById('mainHead').style.display = 'flex';
+//                 document.getElementById('benutzername').innerText = userInfo.user.username;
+//                 document.getElementById('nivauContainer').style.display = 'block';
+//     // if (localStorage.getItem('spielDaten')) {
 
-    //     // let data =  localStorage.getItem('spielDaten');
-    //     // let jdata = JSON.parse(data);
-    //     // let benuzer = jdata.name;
-    //     // username = benuzer;
-    //     // // alert('Willkommen, ' + benuzer + '!');
-    //     // // fetch(`https://deutschkenntnis.onrender.com/api/getScore?name=${benuzer}`);
-    //     // fetch(`http://localhost:3000/api/getScore?name=${benuzer}`);
+//     //     // let data =  localStorage.getItem('spielDaten');
+//     //     // let jdata = JSON.parse(data);
+//     //     // let benuzer = jdata.name;
+//     //     // username = benuzer;
+//     //     // // alert('Willkommen, ' + benuzer + '!');
+//     //     // // fetch(`https://deutschkenntnis.onrender.com/api/getScore?name=${benuzer}`);
+//     //     // fetch(`http://localhost:3000/api/getScore?name=${benuzer}`);
         
-    //     document.getElementById('nameContainer').style.display = 'none';
-    //     document.getElementById('nivauContainer').style.display = 'none';
-    //     document.getElementById('nivauContainer').style.display = 'none';
+//     //     document.getElementById('nameContainer').style.display = 'none';
+//     //     document.getElementById('nivauContainer').style.display = 'none';
+//     //     document.getElementById('nivauContainer').style.display = 'none';
 
-    // } else {
-    //     document.getElementById('nameContainer').style.display = 'block';
-    //     document.getElementById('nivauContainer').style.display = 'none';
-    // }
+//     // } else {
+//     //     document.getElementById('nameContainer').style.display = 'block';
+//     //     document.getElementById('nivauContainer').style.display = 'none';
+//     // }
 
-    // 
-    // // // benuzerInfos = JSON.parse(localStorage.getItem("spielDaten"));
-    // // if (!benuzerInfos.name) {
-    // //     document.getElementById('nameContainer').style.display = 'block';
-    // // } else {
-    // //     document.getElementById('username').placeholder= benuzerInfos.name;
-    // //     document.getElementById('username').value= benuzerInfos.name;
-    // //     document.getElementById('nameContainer').style.display = 'none';
-    // //     document.getElementById('Container').style.display = 'block';
-    // // }
-}
+//     // 
+//     // // // benuzerInfos = JSON.parse(localStorage.getItem("spielDaten"));
+//     // // if (!benuzerInfos.name) {
+//     // //     document.getElementById('nameContainer').style.display = 'block';
+//     // // } else {
+//     // //     document.getElementById('username').placeholder= benuzerInfos.name;
+//     // //     document.getElementById('username').value= benuzerInfos.name;
+//     // //     document.getElementById('nameContainer').style.display = 'none';
+//     // //     document.getElementById('Container').style.display = 'block';
+//     // // }
+// }
 // document.addEventListener('DOMContentLoaded', (event) => {
 //     console.log('DOM vollständig geladen');
     
@@ -54,48 +60,49 @@ function onLoad() {
 //     }
 // });
 
-document.getElementById('loginForm').addEventListener('submit', function(event) {
-    event.preventDefault(); // Verhindert das Neuladen der Seite
-    submitName(); // Ruft die Funktion zum Übermitteln der Anmeldedaten auf
-});
+// document.getElementById('loginForm').addEventListener('submit', function(event) {
+//     event.preventDefault(); // Verhindert das Neuladen der Seite
+//     submitName(); // Ruft die Funktion zum Übermitteln der Anmeldedaten auf
+// });
 
-async function submitName() {
-    const benutzerName = document.getElementById('username').value;
-    const kenn = document.getElementById('password').value;
-    const username = benutzerName.toLowerCase();
+// async function submitName() {
+//     const benutzerName = document.getElementById('username').value;
+//     const kenn = document.getElementById('password').value;
+//     const username = benutzerName.toLowerCase();
 
-    if (username && kenn) {
-        try {
-            const response = await fetch(`http://localhost:3000/api/getUsers?name=${username}&pass=${kenn}&re=in`);
-            const userInfo = await response.json();
+//     if (username && kenn) {
+//         try {
+//             const response = await fetch(`http://localhost:3000/api/getUsers?name=${username}&pass=${kenn}&re=in`);
+//             const userInfo = await response.json();
             
-            if (userInfo && userInfo.user) {
-                // Benutzer erfolgreich eingeloggt
-                const scores = userInfo.scores[0];
+//             if (userInfo && userInfo.user) {
+//                 // Benutzer erfolgreich eingeloggt
+//                 const scores = userInfo.scores[0];
 
-                console.log(userInfo);
-                document.getElementById('nameContainer').style.display = 'none';
-                document.getElementById('mainHead').style.display = 'flex';
-                document.getElementById('benutzername').innerText = userInfo.user.username;
-                document.getElementById('nivauContainer').style.display = 'block';
+//                 console.log(userInfo);
+//                 document.getElementById('nameContainer').style.display = 'none';
+//                 document.getElementById('mainHead').style.display = 'flex';
+//                 document.getElementById('benutzername').innerText = userInfo.user.username;
+//                 document.getElementById('nivauContainer').style.display = 'block';
+                const benutzerInfos = JSON.parse(localStorage.getItem("spielDaten"));
+                const scores = benutzerInfos.scores[0];
 
                 for (let niveau in scores) {
                     if (niveau !== 'benutzerId') {
                         let punkte = scores[niveau];
-                        console.log(punkte)
                         document.getElementById('bs' + niveau.toLowerCase()).innerHTML = punkte !== null ? punkte : '0';
                     }
                 }
-            } else {
-                document.getElementById('welcomeMessage').innerText = 'Benutzer oder Passwort ist falsch.';
-                document.getElementById('welcomeMessage').style.color = 'red';
-            }
-        } catch (error) {
-            document.getElementById('welcomeMessage').innerText = 'Ein Fehler ist aufgetreten.';
-            console.error('Fehler:', error);
-        }
-    }
-}
+//             } else {
+//                 document.getElementById('welcomeMessage').innerText = 'Benutzer oder Passwort ist falsch.';
+//                 document.getElementById('welcomeMessage').style.color = 'red';
+//             }
+//         } catch (error) {
+//             document.getElementById('welcomeMessage').innerText = 'Ein Fehler ist aufgetreten.';
+//             console.error('Fehler:', error);
+//         }
+//     }
+// }
 
 
 
@@ -136,6 +143,7 @@ function selectMode(mode) {
     // document.getElementById('GameNivaue').style.display = 'none';
     // document.getElementById('limitContainer').style.display = 'block';
     const runde = 100;
+    localStorage.setItem('niv', niv);
     submitRound(runde);
 }
 
@@ -154,13 +162,13 @@ async function submitRound(runde) {
             // document.getElementById('loadingSpinner').style.display = 'block';
 
             // Abrufen der Daten vom Server
+            
             const response = await fetch(`http://localhost:3000/api/data?game=${game}&niveau=${niv}&limit=${runde * 4}`);
             // const response = await fetch(`https://deutschkenntnis.onrender.com/api/data?game=${game}&niveau=${niv}&limit=${runde * 4}`);
             if (!response.ok) {
                 throw new Error('Fehler beim Laden der JSON-Daten');
             }
             const data = await response.json();
-            console.log('Empfangene Daten:', data);
             m1Org = data;
 
             sessionStorage.setItem('data', JSON.stringify(data));

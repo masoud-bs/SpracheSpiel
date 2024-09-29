@@ -1,95 +1,124 @@
 @charset "UTF-8";
-body {
-  font-family: "Arial", sans-serif;
+:root {
+  --font-body: Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  --font-mono: 'Fira Mono', monospace;
   font-family: Vazirmatn, sans-serif;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100vh;
+  --color-background: #062336;
+  --color-text: rgb(255, 255, 255);
+  --color-button: #5edf14;
+  background: var(--color-background);
+  font-family: var(--font-body);
+  color: var(--color-text);
+}
+
+html, body {
+  height: 100%;
   margin: 0;
-  background: linear-gradient(to right, #6a11cb, #3b2189);
-  color: #fff;
-  overflow: hidden;
 }
 
-.container {
-  text-align: center;
-  background: rgba(220, 27, 241, 0.142);
-  padding: 30px;
-  border-radius: 15px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+body {
+  display: flex;
+  flex-direction: row;
+  align-items: center; /* Vertikale Zentrierung */
+  justify-content: center; /* Horizontale Zentrierung */
+  background: linear-gradient(to right, var(--color-background), var(--color-background));
 }
 
-/* Stil für den Blur-Effekt */
-.container.blurred, .nav-buttonn.blurred {
-  filter: blur(5px);
-  pointer-events: none;
-}
-
-#game-over-overlay {
-  position: fixed; /* Fixiert das Overlay im Sichtfenster */
-  top: 0;
-  left: 0;
+.popup {
+  position: fixed;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.8); /* Halbtransparentes Schwarz für den Hintergrund */
-  display: flex;
+  left: 0;
+  top: 0;
+  background: rgb(51 51 51 / 89%);
+  z-index: 10;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-content: center;
   justify-content: center;
   align-items: center;
-  visibility: hidden; /* Versteckt das Overlay standardmäßig */
-  z-index: 1000; /* Stellt sicher, dass das Overlay über anderen Inhalten liegt */
 }
 
-#game-over-window {
-  padding: 40px; /* Mehr Padding für eine größere Innenfläche */
-  border-radius: 15px; /* Runde Ecken */
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Schatten für einen schwebenden Effekt */
-  text-align: center;
-  background-color: aliceblue;
-  /* Größe der Karte */
-  width: 80%; /* 80% der Breite des Bildschirms */
-  max-width: 500px; /* Maximalbreite, um zu große Karten zu vermeiden */
-  height: auto; /* Automatische Höhe */
-  max-height: 80%; /* Maximalhöhe, um Überlappungen zu vermeiden */
-  overflow-y: auto; /* Ermöglicht Scrollen, falls der Inhalt zu groß ist */
-}
-
-.hidden {
-  display: none; /* Versteckt das Fenster */
-}
-
-/* Sicherstellen, dass das Overlay angezeigt wird, wenn es nicht mehr hidden ist */
-#game-over-overlay.visible {
-  visibility: visible; /* Zeigt das Overlay */
+.showText {
   display: flex;
+  background: darkslategrey;
+  padding: 4%;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
 }
 
-@media (max-width: 768px) {
-  #game-over-window {
-    width: 90%; /* Größerer Anteil bei kleineren Bildschirmen */
-    max-width: 90%;
-    padding: 30px; /* Weniger Padding auf kleinen Bildschirmen */
+#mainCard {
+  display: inline-block;
+  width: auto;
+  height: auto;
+  padding: 20px;
+  overflow: hidden;
+  background: rgba(131, 229, 236, 0.142);
+  color: #fff;
+  border-radius: 10px;
+  box-shadow: 
+      1px 3px 30px rgba(0, 255, 255, 0.5), 
+      1px 5px 30px rgba(0, 255, 255, 0.5), 
+      0px 8px 30px rgba(0, 255, 255, 0.5), 
+      0px 10px 10px rgba(0, 255, 255, 0.5);
+}
+
+.upContainer {
+  display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    /* align-content: flex-start; */
+    justify-content: space-around;
+    align-items: center;
+}
+
+#heartsContainer {
+  margin: 2em;
+
+  img {
+    width: 50px;
+    height: 50px;
+    filter: drop-shadow(0 0 0.75rem crimson);
   }
 }
+
+#heartsContainer, #info, #persisch, #sentence {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: center;
+}
+
 h1 {
-  font-size: 2.5em;
-  margin-bottom: 30px;
+  font-size: 2em;
+  margin-bottom: 10px;
+}
+
+.card-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 u {
   color: rgb(2, 199, 28);
+  margin-left: 15px;
+  margin-right: 15px;
 }
 
 #sentence {
   font-size: 1.5em;
   margin-bottom: 20px;
-  color: #ffffff;
+  color: #89d4f7;
 }
 
 #wordsBedeutung, #persisch {
-  font-size: 1.8em;
+  font-size: 1.3em;
   font-weight: bold;
-  margin-bottom: 20px;
+  /* margin-bottom: 20px; */
   color: #f7d29c;
 }
 
@@ -100,11 +129,6 @@ u {
   color: rgb(5, 212, 5);
 }
 
-.blank {
-  font-weight: bold;
-  color: #ff6347;
-}
-
 #options {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -112,39 +136,72 @@ u {
 }
 
 .option-button {
-  padding: 20px;
-  font-size: 1.5em;
-  background-color: rgba(255, 255, 255, 0.2);
-  color: #fff;
-  border: none;
-  border-radius: 10px;
+
+  align-self: center;
+  background-color: #ffffff00;
+  background-image: none;
+  background-position: 0 90%;
+  background-repeat: repeat no-repeat;
+  background-size: 4px 3px;
+  border-radius: 15px 225px 255px 15px 15px 255px 225px 15px;
+  border-color: rgba(0, 255, 255, 0.5);
+  border-style: solid ;
+  border-width: 2px;
+  box-shadow: rgba(252, 253, 253, 0) 30px 28px 25px -20px;
+  box-sizing: border-box;
+  color: #eaf3ff;
   cursor: pointer;
-  transition: all 0.3s ease;
+  display: inline-block;
+  font-family: Neucha, sans-serif;
+  font-size: 1rem;
+  line-height: 23px;
+  outline: none;
+  padding: .75rem;
+  text-decoration: none;
+  transition: all 235ms ease-in-out;
+  border-bottom-left-radius: 15px 255px;
+  border-bottom-right-radius: 225px 15px;
+  border-top-left-radius: 255px 15px;
+  border-top-right-radius: 15px 225px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
 }
+
 .option-button:hover {
-  background-color: rgba(255, 255, 255, 0.4);
-  transform: translateY(-5px);
+  box-shadow: rgba(0, 0, 0, .3) 2px 8px 8px -5px;
+  transform: translate3d(0, 2px, 0);
 }
-.option-button:active {
-  transform: translateY(0);
-  background-color: rgba(255, 255, 255, 0.5);
+
+.option-button:focus {
+  box-shadow: rgba(0, 0, 0, .3) 2px 8px 4px -6px;
+}
+
+.bedeutung {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-content: center;
+  justify-content: space-around;
+  align-items: baseline;
 }
 
 #feedback {
-  margin-top: 20px;
-  font-size: 2.1em;
+  text-align: center;
+  margin-top: 5px;
+  font-size: 1.4em;
   font-weight: bold;
 }
 
-.card-navigation {
+#checkbox {
+  margin-left: 2%;
   display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
   align-items: center;
 }
 
-.card-content {
-  flex-grow: 1;
-  padding: 0 20px;
-}
+/* -- Arrow Btn --- */
 
 #nextBtn {
   display: inline-block;
@@ -159,7 +216,9 @@ u {
   transition: all 0.3s;
   position: relative;
   left: 35px;
+  animation: hoverAnimation 4s infinite;
 }
+
 #nextBtn:after {
   content: "";
   position: absolute;
@@ -170,6 +229,7 @@ u {
   border-radius: 150px 150px 0 0;
   z-index: -2;
 }
+
 #nextBtn:before {
   content: "";
   position: absolute;
@@ -181,10 +241,30 @@ u {
   transition: all 0.3s;
   border-radius: 150px 150px 0 0;
   z-index: -1;
+  animation: beforeAnimation 10s infinite;
+  animation-play-state: var(--beforeAnimation-play-state, running);
+}
+
+@keyframes hoverAnimation {
+  0%, 50% {
+    color: inherit;
+  }
+  25%, 75% {
+    color: #fff;
+  }
+}
+@keyframes beforeAnimation {
+  0%, 50% {
+    height: 0%;
+  }
+  25%, 75% {
+    height: 100%;
+  }
 }
 #nextBtn:hover {
   color: #fff;
 }
+
 #nextBtn:hover:before {
   height: 100%;
 }
@@ -198,47 +278,90 @@ u {
   transform: rotate(90deg) translate(0px, 49px);
 }
 
+
 #popupContainer {
-  display: none;
+  display: flex;
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(241, 241, 241, 0.39);
-  backdrop-filter: blur(15px);
-  justify-content: center;
+  width: 60%;
+  height: 80%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(51, 51, 51, 0.9);
+  z-index: 10;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
   align-items: center;
-  z-index: 1000; /* Höchste Priorität zum Überlagern */
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  padding: 20px;
+  overflow-y: auto;
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-/* Stil für das Popup-Fenster */
-#popupContent {
-  background-color: rgba(165, 159, 159, 0.39);
-  padding: 20px;
+
+.ergebnisHeader {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.ergebnisHeader img {
+  display: block;
+  margin: 0 auto;
   border-radius: 10px;
-  width: 80%;
-  height: 70%;
+}
+
+#ergebnisList ul {
+  list-style-type: none;
+  padding-left: 0;
+  margin: 0;
+  font-weight: bold;
+}
+
+#ergebnisList ul li {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Stil für das linke Element */
+.left-text {
+  width: 30%; /* Linker Text nimmt 30% der Breite ein */
+  text-align: left;
+  padding-right: 10px;
+}
+
+/* Stil für das mittlere Element */
+.center-text {
+  width: 40%; /* Mittlerer Text nimmt 40% der Breite ein */
   text-align: center;
 }
 
-/* Stil für den Schließen-Button */
-#closePopup {
-  position: absolute;
-  top: 5%;
-  right: 45%;
-  cursor: pointer;
-  padding: 5px 10px;
+#ergebnisList {
+  width: 100%;
+  margin-top: 15px;
 }
 
-/* Stil für die Ergebnisliste */
-#ergebnisListe {
-  color: #1c143d;
-  margin: auto;
-  font-size: xx-large;
-  font-weight: 500;
-  overflow-y: auto; /* Scrollbar bei Überlauf */
-  text-align: left;
+#ergebnisList ul {
+  list-style-type: none;
+  padding-left: 0;
+  margin: 0;
 }
 
-/*# sourceMappingURL=stylesM1.css.map */
+#ergebnisList ul li {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+#popupContainer.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+#popupContainer.hide {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.95);
+}

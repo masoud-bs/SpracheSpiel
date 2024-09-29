@@ -22,6 +22,7 @@ function loadJSONData() {
 
 
 function listVorbereiten() {
+    stopAnimation();
     initializeExercise(m1Org[counter]);
 }
 
@@ -127,6 +128,8 @@ function checkAnswer(selectedWord, removedWord , index, objekt) {
     
     if (selectedWord === removedWord) {
 
+        startAnimation();
+
         feedback.textContent = "Richtig!";  feedback.style.color = "rgb(0 255 250)"; 
 
         buttons[index].style.background = 'green';
@@ -135,6 +138,14 @@ function checkAnswer(selectedWord, removedWord , index, objekt) {
         answerStatus = 'Richtig';
         
         document.getElementById("verb").innerHTML = removedWord;
+
+        //checkbox Check
+        const checkbox = document.getElementById("inputCheckbox");
+        if (checkbox.checked) {
+            setTimeout(() => {
+                navButton('ArrowRight');
+            }, 1000);
+        }
         
     } else {
         feedback.textContent = "Falsch, versuch es noch einmal.";
@@ -180,45 +191,55 @@ function navButton(button){
     }
 }
 
-function ergebnis(){
-    
-    const popupContainer = document.getElementById('popupContainer');
-    const ergebnisListeDiv = document.getElementById('ergebnisListe');
+function ergebnis() {
 
-    ergebnisListeDiv.innerHTML = "";
+    const ergebnisList = document.getElementById('ergebnisList');
+    
+    // Überprüfen und alte Inhalte entfernen, um Duplikate zu vermeiden
+    ergebnisList.innerHTML = '';
 
     const ul = document.createElement('ul');
+
     history.forEach(item => {
 
         const li = document.createElement('li');
         const icon = document.createElement('img');
-
+        
         if  (item.antwort === "Falsch") {
 
             icon.src = './false.png'; 
             icon.alt = 'Icon';
-            icon.style.width = '24px'; 
-            icon.style.marginRight = '10px';
+            icon.style.width = '15px'; 
+            icon.style.marginRight = '7px';
 
         } else {
 
             icon.src = './richtig.png'; 
             icon.alt = 'Icon';
-            icon.style.width = '24px'; 
-            icon.style.marginRight = '10px';
+            icon.style.width = '15px'; 
+            icon.style.marginRight = '7px';
 
         }
-
+        
+        const leftText = document.createElement('span');
+        leftText.classList.add('left-text');
+        leftText.appendChild(document.createTextNode(m1Org[item.index].D));
+        
+        const centerText = document.createElement('span');
+        centerText.classList.add('center-text');
+        centerText.appendChild(document.createTextNode(m1Org[item.index].P));
+        
         li.appendChild(icon);
-        li.appendChild(document.createTextNode(m1Org[item.index].D));
-        // li.appendChild(document.createTextNode(m1Org[item.index].Deutsch));
+        li.appendChild(leftText);
+        li.appendChild(centerText);
         
         ul.appendChild(li);
     });
 
-    ergebnisListeDiv.appendChild(ul);
-    popupContainer.style.display = 'flex';
-    
+    ergebnisList.appendChild(ul);
+
+    // Zeige das Popup an
+    document.getElementById('popupContainer').style.display = 'flex';
 }
 
 function hearts() {
@@ -241,10 +262,12 @@ function addHearts() {
 
     for (let i = 0; i <= images.length -1; i++) {
             
-        if (images[i].src == "https://deutschkenntnis.onrender.com/heartLost.png") {
+        // if (images[i].src == "https://deutschkenntnis.onrender.com/heartLost.png") {
+        if (images[i].src == "http://localhost:3000/heartLost.png") {
             
-            images[i].src = "https://deutschkenntnis.onrender.com/heart.png"
-            console.log('GHALBBBB', images[i].src);
+            // images[i].src = "https://deutschkenntnis.onrender.com/heart.png"
+            images[i].src = "http://localhost:3000/heart.png"
+            
             break;
         }
 
@@ -252,17 +275,20 @@ function addHearts() {
 }
 
 function heartsRemove() {
-    const imageBasePath = 'https://deutschkenntnis.onrender.com/heartLost.png';
+    // const imageBasePath = 'https://deutschkenntnis.onrender.com/heartLost.png';
+    const imageBasePath = 'http://localhost:3000/heartLost.png';
     const images = container.getElementsByTagName('img'); 
     
     if (images.length > 0) {
 
         for (let i = images.length - 1; i >= 0; i--) {
             
-            if (images[i].src == "https://deutschkenntnis.onrender.com/heart.png") {
+            if (images[i].src == "http://localhost:3000/heart.png") {
+            // if (images[i].src == "https://deutschkenntnis.onrender.com/heart.png") {
                 
                 lost++;
-                images[i].src = "https://deutschkenntnis.onrender.com/heartLost.png";
+                // images[i].src = "https://deutschkenntnis.onrender.com/heartLost.png";
+                images[i].src = "http://localhost:3000/heartLost.png";
 
                 if (lost === 5) {
                     console.log('You Lost !');
@@ -277,39 +303,75 @@ function heartsRemove() {
     }
 }
 
-// Funktion zum Auslösen des Game Over Zustands beim Laden der Seite
-function showGameOver() {
-    const overlay = document.getElementById('game-over-overlay');
-    const gameOverWindow = document.getElementById('game-over-window');
+
+async function menu() {
+    let infoStorage = JSON.parse(localStorage.getItem("spielDaten"));
+    const nivau = localStorage.getItem("niv");
+    let score = infoStorage.scores[0];
     
-    overlay.classList.add('visible'); // Overlay sichtbar machen
-    gameOverWindow.classList.remove('hidden'); // Fenster anzeigen
-}
+    if (score.hasOwnProperty(nivau)) {
+        if (punkt > score[nivau] ) {
+            score[nivau] = punkt;
+            localStorage.setItem("spielDaten", JSON.stringify(infoStorage));
 
-// // Funktion zum Neustarten des Spiels
-function menu() {
+            try {
 
-    let benuzerInfos = JSON.parse(localStorage.getItem("spielDaten"));
-    benuzerInfos.punkte = punkt;
-    localStorage.setItem("spielDaten", JSON.stringify(benuzerInfos));;
-    // alert(benuzerInfos.name);
-    fetch(`https://deutschkenntnis.onrender.com/api/setScore?name=${benuzerInfos.name}&punkte=${benuzerInfos.punkte}&niveau=${benuzerInfos.niveau}&modus=${benuzerInfos.modus}`);
+                const response = await fetch(`http://localhost:3000/api/setScore?name=${infoStorage.user.username}&punkt=${punkt}&niveau=${nivau}`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP-Fehler! Status: ${response.status}`);
+                }
+        
+        
+                const userInfo = await response.json();
+        
+                // if (userInfo) {
+        
+                    // console.log('YEEEES')
+                    // console.log(userInfo);
+                    // window.location.replace(`http://localhost:3000/menu?name=${userInfo.user.username}`);
+                    // window.location.replace(`http://localhost:3000/menu?name=${infoStorage.user.username}`);
+        
+                // } else {
+                //     console.error('Unerwartetes Format der Antwort:', messageSetScore);
+                // }
+        
+            } catch (error) {
+                console.error('Fehler:', error);
+            }
 
-    window.location.replace("./Index.html");
+        }
+        window.location.replace(`http://localhost:3000/menu?name=${infoStorage.user.username}`);
+    }
 
+    
 }
 
 function endGame() {
-    activateBlur();
-    showGameOver();
+    document.getElementsByClassName('popup')[0].style.display = 'block';
 }
 
-function activateBlur() {
-    // Füge die Blur-Klasse zum Body hinzu
-    // document.body.classList.add('blurred');
-    document.querySelector('.container').classList.add('blurred');
-    document.querySelector('.nav-buttonn').classList.add('blurred');
-    
+function endGame() {
+    document.getElementsByClassName('popup')[0].style.display = 'block';
+}
+
+function preventFocus (evt){
+    evt.preventDefault();
+}
+
+function startAnimation() {
+    const nextBtn = document.getElementById("nextBtn");
+    nextBtn.disabled = false;
+    nextBtn.style.animationPlayState = "running";
+    nextBtn.style.setProperty('--beforeAnimation-play-state', 'running');
+}
+  
+  // Funktion zum Stoppen der Animation
+function stopAnimation() {
+    const nextBtn = document.getElementById("nextBtn");
+    nextBtn.disabled = true;
+    nextBtn.style.animationPlayState = "paused";
+    nextBtn.style.setProperty('--beforeAnimation-play-state', 'paused');
 }
 
 function closePopup() {

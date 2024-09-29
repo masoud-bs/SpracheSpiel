@@ -356,44 +356,45 @@ function heartsRemove() {
 
 async function menu() {
     let infoStorage = JSON.parse(localStorage.getItem("spielDaten"));
-    let nivau = localStorage.getItem("niv");
-    // console.log('Punkt:', punkt);  
-    try {
-        const response = await fetch(`http://localhost:3000/api/setScore?name=${infoStorage.user.username}&punkt=${punkt}&niveau=${localStorage.getItem("niv")}`);
-        
-        if (!response.ok) {
-            throw new Error(`HTTP-Fehler! Status: ${response.status}`);
-        }
-
-        const userInfo = await response.json();
-
-        if (userInfo) {
-
-            let userScore = infoStorage.scores[0];
-
-            if (userScore && userScore.hasOwnProperty(nivau)) {
-                userScore[nivau] = punkt;  // Setze den Punktwert für das entsprechende Niveau
-                console.log("Aktualisierte Scores:", userScore);
-
-                // Speichere die aktualisierten Spiel-Daten zurück in localStorage
-                localStorage.setItem("spielDaten", JSON.stringify(spielDaten));
-            } else {
-                console.log("Unbekanntes Niveau: ", nivau);
-            }
-
+    const nivau = localStorage.getItem("niv");
+    let score = infoStorage.scores[0];
+    
+    if (score.hasOwnProperty(nivau)) {
+        if (punkt > score[nivau] ) {
+            score[nivau] = punkt;
             localStorage.setItem("spielDaten", JSON.stringify(infoStorage));
 
-            // localStorage.setItem("punkte", JSON.stringify(userInfo.user.punkte));
-            // window.location.replace(`http://localhost:3000/menu?name=${userInfo.user.username}`);
-            // window.location.replace(`http://localhost:3000/menu?name=${infoStorage.user.username}`);
+            try {
 
-        } else {
-            console.error('Unerwartetes Format der Antwort:', messageSetScore);
+                const response = await fetch(`http://localhost:3000/api/setScore?name=${infoStorage.user.username}&punkt=${punkt}&niveau=${nivau}`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP-Fehler! Status: ${response.status}`);
+                }
+        
+        
+                const userInfo = await response.json();
+        
+                // if (userInfo) {
+        
+                    // console.log('YEEEES')
+                    // console.log(userInfo);
+                    // window.location.replace(`http://localhost:3000/menu?name=${userInfo.user.username}`);
+                    // window.location.replace(`http://localhost:3000/menu?name=${infoStorage.user.username}`);
+        
+                // } else {
+                //     console.error('Unerwartetes Format der Antwort:', messageSetScore);
+                // }
+        
+            } catch (error) {
+                console.error('Fehler:', error);
+            }
+
         }
-
-    } catch (error) {
-        console.error('Fehler:', error);
+        window.location.replace(`http://localhost:3000/menu?name=${infoStorage.user.username}`);
     }
+
+    
 }
 
 

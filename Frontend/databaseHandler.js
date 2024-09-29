@@ -230,6 +230,8 @@ async function getRandomErgebnis(db, limit, mode) {
                             Persisch P ON D.id = P.deutschId
                         WHERE 
                             E.EVoice is not null
+                            AND E.Deutsch IS NOT NULL 
+                            AND (LENGTH(E.Deutsch) - LENGTH(REPLACE(E.Deutsch, ' ', '')) + 1) < 11
                         GROUP BY 
                             D.id, E.EVoice, E.Deutsch, E.Persisch
                         ORDER BY 

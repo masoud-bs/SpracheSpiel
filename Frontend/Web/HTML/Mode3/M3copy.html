@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+<link rel="stylesheet" href="stylesM3.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <div id="heartsContainer"></div>
+        <h1 id="info"></h1>
+        <div class="card-navigation">
+            <class="card-content">
+                
+                
+                <div class="audio-b">
+
+                    <audio id="audio" controls>
+                      <source src="" type="audio/mpeg">
+                      
+                    </audio>
+                    <!-- <a id="check" href="#" onclick="checkAnswer()"> -->
+                        <img id="check" onclick="checkAnswer()" src="./checkBlack.png" alt="Buch öffnen" style="width: 100px; height: auto; margin-left: 20px;">
+                    <!-- </a> -->
+            
+                </div>
+                <p id="sentence"></p>
+                <br> </br>
+
+                <!-- <div class="audio-player"> -->
+                    <!-- <audio id="audio" controls>
+                      <source src="https://tts.langeek.co/read?text=TWVpbmUgR3Jvw59lbHRlcm4gaGF0dGVuIGVpbmVuIEJhdWVybmhvZi4&hash=de829f0914daecf79687cb3ceee119ee79048c77&lang=de&cache-only=0" type="audio/mpeg">
+                      
+                    </audio> -->
+                  <!-- </div> -->
+
+                  <div id="options"></div>
+
+
+                <!-- <p id="sentence"></p>
+                <br>
+                <div style="display: grid; grid-template-columns: auto auto;">
+                    <p id="wordsBedeutung"></p>
+                    <p id="verb"></p>
+                </div> -->
+
+                
+
+                  
+                <p id="persisch" style="display: none;"></p>
+
+                <p id="feedback"></p>
+                <br>
+                <a id="menu" href="#" onclick="menu()">
+                    <img src="./home.png" alt="Menu" style="width: 100px; height: auto;">
+                </a>
+                <span style="display: inline-block; width: 20px;"></span>
+                <a id="ergebnis" href="#" onclick="ergebnis()">
+                    <img src="./ergebnisse.png" alt="Buch öffnen" style="width: 100px; height: auto;">
+                </a>
+                
+            </div>
+        </div>
+    </div>
+    <div id="game-over-overlay">
+        <div id="game-over-window" class="hidden">
+            <h1 style="color: black;">Game Over</h1>
+            <a id="menu" href="#" onclick="menu()">
+                <img src="./home.png" alt="Menu" style="width: 100px; height: auto;">
+            </a>
+            <a id="ergebnis" href="#" style="margin-left: 40px;" onclick="ergebnis()">
+                <img src="./ergebnisse.png" alt="Buch öffnen" style="width: 100px; height: auto;">
+            </a>
+        </div>
+    </div>
+
+    <!-- Popup-Container -->
+    <div id="popupContainer">
+        <div id="popupContent">
+            <a id="closePopup" href="#" style="margin-left: 40px;" onclick="closePopup()">
+                <img src="./closed.png" alt="Buch öffnen" style="width: 100px; height: auto;">
+            </a>
+            <!-- <button id="closePopup" onclick="closePopup()">Schließen</button> -->
+            <div id="ergebnisListe"></div>
+        </div>
+    </div>
+
+    <button id="nextBtn" class="nav-buttonn" onclick="navButton('next')">
+        <span class="rotated-arrow-next">&larr;</span>
+    </button>
+    <script src="M3.js"></script>
+</body>
+
+
+
+
+</html>

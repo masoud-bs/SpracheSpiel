@@ -1,5 +1,5 @@
-let link = "http://localhost:3000";
-// let link = "https://deutschkenntnis.onrender.com";
+// let link = "http://localhost:3000";
+let link = "https://deutschkenntnis.onrender.com";
 async function signUpCheck(event) {
 
     event.preventDefault();

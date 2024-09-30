@@ -318,14 +318,15 @@ h2 {
 }
 
 .card__category{
-  color: var(--text-light);
+  color: yellow;
   font-size: 0.9rem;
   margin-bottom: var(--spacing-s);
   text-transform: uppercase;
 }
 
 .card__heading{
-  color: var(--text-lighter);
+  color: orange;
+  /* color: var(--text-lighter); */
   font-size: 1.9rem;
   text-shadow: 2px 2px 20px rgba(0,0,0,0.2);
   line-height: 1.4;

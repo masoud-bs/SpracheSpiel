@@ -1,3 +1,6 @@
+// let link = "http://localhost:3000";
+let link = "https://deutschkenntnis.onrender.com";
+
 let benuzerInfos = JSON.parse(localStorage.getItem("spielDaten")); if (benuzerInfos) { document.getElementById('username').placeholder = benuzerInfos.user.username; };
 async function submitName(event) {
     event.preventDefault(); // Verhindert das Standardverhalten des Formulars
@@ -8,7 +11,7 @@ async function submitName(event) {
 
     if (username && kenn) {
         try {
-            const response = await fetch(`http://localhost:3000/api/getUsers?name=${username}&pass=${kenn}&re=in`);
+            const response = await fetch(`${link}/api/getUsers?name=${username}&pass=${kenn}&re=in`);
             
             if (!response.ok) {
                 throw new Error(`HTTP-Fehler! Status: ${response.status}`);
@@ -21,7 +24,7 @@ async function submitName(event) {
                 // console.log('Benutzer erfolgreich eingeloggt:', userInfo);
                 delete userInfo.user.password;
                 localStorage.setItem('spielDaten', JSON.stringify(userInfo));
-                window.location.replace(`http://localhost:3000/menu`);
+                window.location.replace(`${link}/menu`);
 
             } else {
                 document.getElementById('welcomeMessage').innerText = 'Benutzer oder Passwort ist falsch.';

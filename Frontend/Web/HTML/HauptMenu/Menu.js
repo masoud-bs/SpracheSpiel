@@ -4,6 +4,8 @@ let niv;
 let game;
 let myList;
 let username, kenn;
+// let link = "http://localhost:3000";
+let link = "https://deutschkenntnis.onrender.com";
 // document.getElementById('mainHead').style.display = 'flex';
 document.getElementById('benutzername').innerText = JSON.parse(localStorage.getItem("spielDaten")).user.username;
 // document.getElementById('nivauContainer').style.display = 'block';
@@ -115,7 +117,8 @@ function backToMenu() {
 
 function SignOut() {
     // window.location.replace(`http://127.0.0.1:5500/Frontend/Web/HTML/Index/Indexnew.html`);
-    window.location.replace(`http://localhost:3000`);
+    window.location.replace(`${link}`);
+    // window.location.replace(`http://localhost:3000`);
     // window.location.replace(`https://deutschkenntnis.onrender.com`);
 }
 
@@ -163,7 +166,8 @@ async function submitRound(runde) {
 
             // Abrufen der Daten vom Server
             
-            const response = await fetch(`http://localhost:3000/api/data?game=${game}&niveau=${niv}&limit=${runde * 4}`);
+            // const response = await fetch(`http://localhost:3000/api/data?game=${game}&niveau=${niv}&limit=${runde * 4}`);
+            const response = await fetch(`${link}/api/data?game=${game}&niveau=${niv}&limit=${runde * 4}`);
             // const response = await fetch(`https://deutschkenntnis.onrender.com/api/data?game=${game}&niveau=${niv}&limit=${runde * 4}`);
             if (!response.ok) {
                 throw new Error('Fehler beim Laden der JSON-Daten');

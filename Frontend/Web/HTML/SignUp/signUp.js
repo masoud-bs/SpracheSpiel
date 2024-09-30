@@ -1,3 +1,5 @@
+let link = "http://localhost:3000";
+// let link = "https://deutschkenntnis.onrender.com";
 async function signUpCheck(event) {
 
     event.preventDefault();
@@ -10,7 +12,7 @@ async function signUpCheck(event) {
 
     if (username && kenn && kenn === rekenn) {
         console.log('first');
-        fetch(`http://localhost:3000/api/getUsers?name=${username}&pass=${kenn}&re=up`)
+        fetch(`${link}/api/getUsers?name=${username}&pass=${kenn}&re=up`)
             .then(response => {
                 return response.json();
             })

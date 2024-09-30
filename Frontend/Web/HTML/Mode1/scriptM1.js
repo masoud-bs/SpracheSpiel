@@ -1,4 +1,6 @@
-// import niv from '../HauptMenu/Menu.js';
+// let link = "http://localhost:3000";
+let link = "https://deutschkenntnis.onrender.com";
+
 let m1Org, m1Copy, example, words, objekt, persisch;
 let counter = 0, punkt = 50;
 let live = 5;
@@ -243,10 +245,10 @@ function addHearts() {
     for (let i = 0; i <= images.length -1; i++) {
             
         // if (images[i].src == "https://deutschkenntnis.onrender.com/heartLost.png") {
-        if (images[i].src == "http://localhost:3000/heartLost.png") {
+        if (images[i].src == `${link}/heartLost.png`) {
             
             // images[i].src = "https://deutschkenntnis.onrender.com/heart.png"
-            images[i].src = "http://localhost:3000/heart.png"
+            images[i].src = `${link}/heart.png`;
             
             break;
         }
@@ -331,19 +333,19 @@ function hearts() {
 
 function heartsRemove() {
     // const imageBasePath = 'https://deutschkenntnis.onrender.com/heartLost.png';
-    const imageBasePath = 'http://localhost:3000/heartLost.png';
+    const imageBasePath = `${link}/heartLost.png`;
     const images = container.getElementsByTagName('img'); 
     
     if (images.length > 0) {
 
         for (let i = images.length - 1; i >= 0; i--) {
             
-            if (images[i].src == "http://localhost:3000/heart.png") {
+            if (images[i].src == `${link}/heart.png`) {
             // if (images[i].src == "https://deutschkenntnis.onrender.com/heart.png") {
                 
                 lost++;
                 // images[i].src = "https://deutschkenntnis.onrender.com/heartLost.png";
-                images[i].src = "http://localhost:3000/heartLost.png";
+                images[i].src = `${link}/heartLost.png`;
 
                 if (lost === 5) {
                     console.log('You Lost !');
@@ -373,7 +375,7 @@ async function menu() {
 
             try {
 
-                const response = await fetch(`http://localhost:3000/api/setScore?name=${infoStorage.user.username}&punkt=${punkt}&niveau=${nivau}`);
+                const response = await fetch(`${link}/api/setScore?name=${infoStorage.user.username}&punkt=${punkt}&niveau=${nivau}`);
                 
                 if (!response.ok) {
                     throw new Error(`HTTP-Fehler! Status: ${response.status}`);
@@ -398,7 +400,7 @@ async function menu() {
             }
 
         }
-        window.location.replace(`http://localhost:3000/menu?name=${infoStorage.user.username}`);
+        window.location.replace(`${link}/menu?name=${infoStorage.user.username}`);
     }
 
     

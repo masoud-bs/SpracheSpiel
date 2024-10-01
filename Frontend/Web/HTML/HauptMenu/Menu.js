@@ -6,6 +6,8 @@ let myList;
 let username, kenn;
 // let link = "http://localhost:3000";
 let link = "https://deutschkenntnis.onrender.com";
+
+
 // document.getElementById('mainHead').style.display = 'flex';
 document.getElementById('benutzername').innerText = JSON.parse(localStorage.getItem("spielDaten")).user.username;
 // document.getElementById('nivauContainer').style.display = 'block';

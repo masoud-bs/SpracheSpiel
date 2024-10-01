@@ -1,5 +1,5 @@
-// let link = "http://localhost:3000";
-let link = "https://deutschkenntnis.onrender.com";
+let link = "http://localhost:3000";
+// let link = "https://deutschkenntnis.onrender.com";
 
 let m1Org, m1Copy, example, words;
 let counter = 0, punkt = 50;
@@ -88,8 +88,13 @@ function createElements(objekt) {
 
         // console.log(m1Org[randomindex].Verbs);
     }
+    let bAntwort;
 
-    let bAntwort = `${objekt.Synonym}`;
+    if (objekt.Synonym) {
+        bAntwort = `${objekt.Synonym}`;
+    } else if (objekt.Opposite) {
+        bAntwort = `${objekt.Opposite}`;
+    }
     options.splice((options.length + 1) * Math.random() | 0, 0, bAntwort);
 
     options.forEach((option, index) => {

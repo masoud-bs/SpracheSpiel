@@ -365,3 +365,114 @@ u {
   opacity: 0;
   transform: translate(-50%, -50%) scale(0.95);
 }
+
+@media only screen and (max-width: 768px) {
+
+  html, body {
+    height: 100%; /* Setzt die Höhe auf 100% */
+    margin: 0; /* Entfernt Margin */
+    overflow: hidden; /* Verhindert Scrollen im Body */
+  }
+
+  #mainCard {
+    height: 100%; /* Nimmt die volle Höhe ein */
+    margin: 0; /* Kein Margin */
+    overflow: hidden; /* Verhindert Scrollen */
+    display: flex; /* Flexbox aktivieren, falls benötigt */
+    flex-direction: column; /* Inhalt vertikal anordnen */
+  }
+
+  .upContainer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+  } 
+
+  .upContainer a img {
+    width: 40px; /* Neue Breite für die Icons */
+    height: 40px; /* Höhe automatisch anpassen */
+  }
+  
+  
+
+  
+  #heartsContainer {
+    margin: 1em; /* Margin anpassen */
+  }
+
+  h1 {
+    font-size: 1.5em; /* Schriftgröße verringern */
+  }
+
+  #sentence {
+    display: flow;
+      font-size: 1.3em; /* Setzt die Schriftgröße */
+      margin: 20px 0; /* Fügt oben und unten Abstand hinzu */
+      color: #89d4f7; /* Setzt die Textfarbe */
+      text-align: center; /* Zentriert den Text */
+      line-height: 1.4; /* Fügt Zeilenabstand hinzu */
+      padding: 0 10px; /* Fügt seitlichen Abstand hinzu */
+  } /* Schriftgröße verringern */
+  
+
+  #wordsBedeutung,
+  #persisch {
+    font-size: 1.3em; /* Schriftgröße verringern */
+  }
+
+  #verb {
+    font-size: 1.3em; /* Schriftgröße verringern */
+  }
+
+  #options {
+    grid-template-columns: 1fr; /* Einspaltige Darstellung */
+  }
+
+  .option-button {
+    padding: 0.5rem; /* Innenabstand verringern */
+    font-size: 0.9rem; /* Schriftgröße verringern */
+  }
+
+  /* Popup Container anpassen */
+  #popupContainer {
+    max-height: 80%; /* Maximale Höhe des Popups */
+    overflow-y: auto; /* Scrollen innerhalb des Popups erlauben */
+    flex-grow: 1; /* Nimmt den verfügbaren Platz im mainCard ein */
+  }
+
+  #nextBtn {
+    width: 100vw; /* Volle Breite des Viewports */
+    left: 0; /* Auf der linken Seite ausrichten */
+    position: fixed; /* Fixiert am Bildschirm */
+    bottom: 0; /* Am unteren Rand des Bildschirms */
+    height: 70px; /* Eine feste Höhe für den Button */
+    transform: rotate(0deg); /* Kein Drehung für horizontalen Button */
+  }
+  
+  .rotated-arrow-next {
+    display: inline-block;
+    transform: rotate(180deg); /* Drehung auf 90 Grad für nach rechts */
+  }
+  
+  /* Optional: Wenn du die ursprüngliche Rotation beibehalten möchtest */
+  
+
+  #checkbox {
+    margin-left: 2%;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 20px; /* Abstand nach unten hinzufügen */
+  } 
+
+  .card-navigation {
+    display: flex; /* Flexbox aktivieren */
+    justify-content: center; /* Horizontale Zentrierung */
+    align-items: center; /* Vertikale Zentrierung */
+    width: 100%; /* Volle Breite */
+    margin: 20px 0; /* Abstand oben und unten */
+  }
+}
+

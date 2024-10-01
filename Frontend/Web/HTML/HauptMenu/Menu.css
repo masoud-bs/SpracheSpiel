@@ -332,3 +332,123 @@ h2 {
   line-height: 1.4;
   word-spacing: 100vw;
 }
+/* --- Responsive Anpassungen für mobile Geräte --- */
+
+body {
+  overflow-x: hidden; /* Verhindert horizontales Scrollen */
+  overflow-y: auto;   /* Erlaubt vertikales Scrollen */
+  padding: 0;
+  margin: 0;
+}
+/* Viewport-Breite unter 768px für Mobilgeräte */
+@media only screen and (max-width: 768px) {
+  /* Hauptcontainer anpassen */
+  body {
+    flex-direction: column;
+    padding: 0 10px;
+    /* padding-top: 70px; */
+  }
+
+  .head {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 95%;
+    margin-top: 45px;
+    background-color: rgba(255, 255, 255, 0); /* Oder eine andere Hintergrundfarbe */
+    z-index: 1000; /* Damit es über anderen Elementen bleibt */
+    padding: 10px;
+    /* box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); */
+  }
+
+  .mainHead {
+    margin-top: 70px; /* Platz für die fixe Kopfzeile */
+}
+
+  .main-content {
+    margin-top: 140px; /* Höhe der .head berücksichtigen */
+}
+
+  .head img {
+    width: 30px;
+    height: auto;
+  }
+
+  .head h1 {
+      font-size: 22px;
+  }
+
+  .head h1#niveau {
+      font-size: 22px;
+      text-align: end;
+      color: rgb(228, 224, 15);
+  }
+
+  #mainHead {
+    width: 100%;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  #mainCard {
+    width: 100%;
+    margin-top: 21px;
+    overflow-x: hidden; /* Verhindert horizontales Scrollen */
+    overflow-y: auto;   /* Erlaubt vertikales Scrollen */
+    padding: 0;
+    margin-bottom: 8px;
+    /* padding: 10px; */
+  }
+
+  .cardRow {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .box-item {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  /* Flip-Effekte anpassen, um ohne Hover zu funktionieren */
+  .flip-box:hover .flip-box-front {
+    /* transform: rotateY(0); */
+  }
+
+  .flip-box:hover .flip-box-back {
+    transform: rotateY(0);
+  }
+
+  .flip-box-button {
+    padding: 10px 15px;
+    font-size: 16px;
+  }
+
+  /* Layout im Game Mode anpassen */
+  .hero-section {
+    flex-direction: column;
+    margin-right: 30px;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-gap: 20px;
+  }
+
+  .card {
+    width: 100%;
+  }
+
+  /* Kein Hover auf Mobilgeräten */
+  .card:hover .card__background {
+    transform: none;
+  }
+
+  .card-grid:hover > .card:not(:hover) .card__background {
+    filter: none;
+  }
+
+  
+
+}

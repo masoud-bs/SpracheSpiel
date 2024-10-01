@@ -1,5 +1,5 @@
-// let link = "http://localhost:3000";
-let link = "https://deutschkenntnis.onrender.com";
+let link = "http://localhost:3000";
+// let link = "https://deutschkenntnis.onrender.com";
 
 let m1Org, m1Copy, example, words, objekt, persisch;
 let counter = 0, punkt = 50;

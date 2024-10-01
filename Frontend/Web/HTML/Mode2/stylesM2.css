@@ -377,7 +377,7 @@ u {
   #mainCard {
     height: 100%; /* Nimmt die volle Höhe ein */
     margin: 0; /* Kein Margin */
-    overflow: hidden; /* Verhindert Scrollen */
+    overflow: auto; /* Verhindert Scrollen */
     display: flex; /* Flexbox aktivieren, falls benötigt */
     flex-direction: column; /* Inhalt vertikal anordnen */
   }

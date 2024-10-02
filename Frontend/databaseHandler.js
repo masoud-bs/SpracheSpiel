@@ -7,7 +7,7 @@ async function fetchRandomData(level, limit, mode) {
     
 
     const dbPath = path.join(__dirname,'../', 'Backend', 'DataBases', level + '.db');
-    console.log('DB-->', dbPath);
+    // console.log('DB-->', dbPath);
     const useDB = new sqlite3.Database(dbPath, sqlite3.OPEN_READONLY);
 
     switch (mode) {
@@ -48,7 +48,7 @@ async function exampleNomen(useDB, limit) {
 async function exampleVerb(useDB, limit) {
     let wordList = [];
     try {
-        console.log('Verbinung mit DB');
+        // console.log('Verbinung mit DB');
         const listEntries = await getRandomErgebnis(useDB, limit, 'ExamplesVerb');
         for (const entry of listEntries) {
 
@@ -109,7 +109,7 @@ async function Heoren(useDB, limit) {
             if (err) {
                 console.error(err.message);
             } else {
-                console.log('Datenbankverbindung geschlossen.');
+                // console.log('Datenbankverbindung geschlossen.');
             }
         });
     }

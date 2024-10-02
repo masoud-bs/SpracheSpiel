@@ -7,7 +7,7 @@ let db = new sqlite3.Database(dbPath, (err) => {
     if (err) {
         console.error(err.message);
     } else {
-        console.log('Verbindung zur SQLite-Datenbank hergestellt.');
+        // console.log('Verbindung zur SQLite-Datenbank hergestellt.');
     }
 });
 
@@ -15,7 +15,7 @@ let dbUsers = new sqlite3.Database(dbPathUsers, (err) => {
     if (err) {
         console.error(err.message);
     } else {
-        console.log('Verbindung zur SQLite-Datenbank USers hergestellt.');
+        // console.log('Verbindung zur SQLite-Datenbank USers hergestellt.');
     }
 });
 async function setScore(entry) {
@@ -40,7 +40,7 @@ async function setScore(entry) {
                         return reject(err);
                     }
 
-                    console.log('Updated Scoreboard');
+                    // console.log('Updated Scoreboard');
                     
                     const user= {id: benutzerId, username: name};
 
@@ -66,6 +66,7 @@ async function getScore(user) {
             if (err) {
                 reject(err);
             } else {
+                console.log(user);
                 resolve({ user: user, scores: rows });
             }
         });

@@ -81,7 +81,7 @@ app.get('/api/getUsers', async (req, res) => {
         } else if (action === 'up') {
             userInfo = await createUser(name, pass);
         }
-
+        
         res.json(userInfo);
 
     } catch (error) {
